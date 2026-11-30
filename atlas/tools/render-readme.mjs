@@ -37,10 +37,15 @@ const ICON = { deck: 'decks', clips: 'clips', review: 'eye' };
 const cell = (s) => String(s).replace(/\|/g, '\\|').replace(/\[/g, '\\[').replace(/\]/g, '\\]');
 const icon = (kind, prefix) => `<img src="${prefix}.github/readme/icons/${ICON[kind] ?? 'all'}.svg" width="20" height="20" alt="">`;
 
-/** Where a row links: claim a topic in an issue, or read the draft deck on aitutors.me. */
+/**
+ * Where a row links (the same addresses as the site, lib/atlas/open-atlas.ts):
+ *   deck, clips  claim the topic: request.yml?topic=<topicId>
+ *   review       report corrections to the draft deck: fix.yml?deck=<slug>
+ */
 function link(item) {
-  if (item.kind === 'review' && item.slug) return `https://aitutors.me/atlas/decks/${item.slug}`;
-  const q = new URLSearchParams({ template: 'request.yml', topic: item.topicId ?? '' });
+  const q = item.kind === 'review'
+    ? new URLSearchParams({ template: 'fix.yml', deck: item.slug ?? '' })
+    : new URLSearchParams({ template: 'request.yml', topic: item.topicId ?? '' });
   return `${REPO_URL}/issues/new?${q.toString()}`;
 }
 
@@ -93,7 +98,7 @@ for (const [file, lang] of [['README.md', 'en'], ['README.zh-CN.md', 'zh']]) {
 const KINDS = [
   ['deck', 'Decks wanted', 'Key Stage 3 topics with no cards yet. Make a deck of 10–20 cards.'],
   ['clips', 'Clips wanted', 'Topics with no video chapter yet. Find a good video and mark the chapters.'],
-  ['review', 'Draft decks to review', 'GCSE decks no teacher has read yet. Read the cards and report anything wrong with the Fix a card form.'],
+  ['review', 'Draft decks to review', 'GCSE decks no teacher has read yet. Open the link: it starts a Fix a card report for that deck. Read the deck on aitutors.me/atlas and list every card that needs a change.'],
 ];
 const md = [
   '# Wanted',

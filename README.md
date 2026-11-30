@@ -81,12 +81,12 @@ Copy a file from [`atlas/examples/`](atlas/examples/), edit it, then run
 |  | Topic | Year | Needs |
 |:-:|---|:-:|---|
 | <img src=".github/readme/icons/clips.svg" width="20" height="20" alt=""> | [Inverse operations](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=request.yml&topic=m11) | 7 | clips |
-| <img src=".github/readme/icons/eye.svg" width="20" height="20" alt=""> | [Algebra, Year 10: brackets, formulae and identities](https://aitutors.me/atlas/decks/math-algebra-y10-brackets-identities) | 10 | a review |
-| <img src=".github/readme/icons/clips.svg" width="20" height="20" alt=""> | [Multiplication & division fluency](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=request.yml&topic=m21) | 7 | clips |
-| <img src=".github/readme/icons/eye.svg" width="20" height="20" alt=""> | [Algebra, Year 10: quadratic, cubic and exponential graphs](https://aitutors.me/atlas/decks/math-algebra-y10-curves) | 10 | a review |
-| <img src=".github/readme/icons/clips.svg" width="20" height="20" alt=""> | [Rounding to powers of ten](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=request.yml&topic=m22) | 7 | clips |
+| <img src=".github/readme/icons/eye.svg" width="20" height="20" alt=""> | [Number, Year 10: counting, powers and roots](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=fix.yml&deck=math-number-y10-counting-powers) | 10 | a review |
+| <img src=".github/readme/icons/clips.svg" width="20" height="20" alt=""> | [Energy stores & transfers](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=request.yml&topic=p1) | 7 | clips |
+| <img src=".github/readme/icons/eye.svg" width="20" height="20" alt=""> | [Cells and organisation, Year 10: cell types and structures](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=fix.yml&deck=biol-cells-y10-cell-structure) | 10 | a review |
+| <img src=".github/readme/icons/clips.svg" width="20" height="20" alt=""> | [Particle model & states](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=request.yml&topic=c1) | 7 | clips |
 
-<sub>[All 679 wanted topics →](atlas/WANTED.md) · rewritten every week</sub>
+<sub>[All 700 wanted topics →](atlas/WANTED.md) · rewritten every week</sub>
 <!-- atlas:wanted:end -->
 
 <a id="rules"></a>

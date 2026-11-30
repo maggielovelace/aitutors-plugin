@@ -67,7 +67,9 @@ A fix starts from an issue made with the **Fix a card** form.
 gh issue view <number> --repo maggielovelace/aitutors-plugin
 ```
 
-The issue names a deck slug (or a clip's YouTube id) and usually a card serial.
+The issue's **Deck** box holds a deck slug, or `clips/<slug>` for a clip deck, and usually a card serial.
+A clip deck groups chapters by topic, so for `clips/<slug>` look for the clip files in `atlas/clips/`
+whose chapters are on that deck's topics.
 
 1. **The item is in `atlas/decks/` or `atlas/clips/`:** it is a community item. Do step 1 with
    the item's slug, edit that file, find the card by its `serial`, change only what the issue is

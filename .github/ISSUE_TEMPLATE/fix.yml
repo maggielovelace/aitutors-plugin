@@ -1,5 +1,5 @@
 name: Fix a card
-description: Something is wrong in an Atlas card or clip. Tell us and we will fix it.
+description: Something is wrong in an Atlas card or clip, or you have reviewed a draft deck. Tell us and we will fix it.
 title: "Fix: "
 labels: ["atlas", "fix"]
 body:
@@ -7,14 +7,16 @@ body:
     attributes:
       value: |
         Thank you. Every report is read by a person. The **Suggest a fix** link on a card at
-        [aitutors.me/atlas](https://aitutors.me/atlas) fills in the first two boxes for you.
+        [aitutors.me/atlas](https://aitutors.me/atlas), and the review links in
+        [WANTED.md](https://github.com/maggielovelace/aitutors-plugin/blob/main/atlas/WANTED.md),
+        fill in the first boxes for you. Reviewing a draft deck? List every card that needs a change.
 
         Please do not include anyone's personal details.
   - type: input
     id: deck
     attributes:
       label: Deck
-      description: The deck's slug (the last part of its link on aitutors.me), or a clip's YouTube id.
+      description: The deck's slug (the last part of its link on aitutors.me). For a clip deck, clips/ then its slug.
       placeholder: biol-y8-photosynthesis-rate-starch-test
     validations:
       required: true
