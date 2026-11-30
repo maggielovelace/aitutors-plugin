@@ -62,7 +62,8 @@ if (kind === 'deck') {
   if (!/^[A-Za-z0-9_-]{11}$/.test(id ?? '')) fail('Usage: node atlas/tools/new.mjs clip <youtubeId> --topic <topicId>. The id is the 11 characters after v= in the link.');
   const t = topics().get(opt('topic') ?? '');
   if (!t) fail('Pass --topic <topicId> for the first chapter. Topic ids are in atlas/topics/.');
-  write(join(ATLAS, 'clips', t.subject.toLowerCase(), `${id}.json`), {
+  const subject = t.subject === 'ENLI' ? 'ENLA' : t.subject; // English literature clips file under ENLA
+  write(join(ATLAS, 'clips', subject.toLowerCase(), `${id}.json`), {
     $schema: '../../schema/clip.schema.json',
     kind: 'clip',
     youtubeId: id,
@@ -70,7 +71,7 @@ if (kind === 'deck') {
     channel: '',
     channelUrl: 'https://www.youtube.com/@',
     durationSec: 0,
-    subjectCode: t.subject,
+    subjectCode: subject,
     madeBy: handle(),
     chapters: [{ topicId: t.id, startSec: 0, endSec: 0, keyPoints: ['', '', ''] }],
   });

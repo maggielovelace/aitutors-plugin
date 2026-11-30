@@ -18,13 +18,14 @@
     "channel": { "type": "string", "minLength": 1 },
     "channelUrl": {
       "type": "string",
-      "pattern": "^https://(www\\.)?youtube\\.com/(@|channel/|c/|user/)"
+      "pattern": "^https://www\\.youtube\\.com/@."
     },
     "durationSec": { "type": "integer", "minimum": 1 },
     "uploadDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
     "subjectCode": {
+      "description": "English literature clips use ENLA.",
       "type": "string",
-      "enum": ["MATH", "ENLA", "ENLI", "BIOL", "CHEM", "PHYS", "HIST", "GEOG"]
+      "enum": ["MATH", "ENLA", "BIOL", "CHEM", "PHYS", "HIST", "GEOG"]
     },
     "madeBy": {
       "type": "array",

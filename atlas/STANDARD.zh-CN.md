@@ -126,7 +126,8 @@
 - **slug 要新。**不能和官方 Atlas 卡组（[`topics/taken-slugs.json`](topics/taken-slugs.json)）或其他社区卡组重名。
 - **同一套卡组里不能有重复的正面。**
 - **不要填 `serial`。**编号在合并后由我们添加，任何时候都不要手动改。
-- **修改已合并的卡组？**每张卡和它的编号都要留在原位。新卡加在最后，不填编号。要删卡或调整顺序，请用[修改一张卡](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=fix.yml)表单。
+- **标题不能重复。**两套社区卡组不能同名。
+- **修改已合并的卡组？**只改文字，不改卡：每张卡和它的编号都要留在原位，也不能加卡。新卡请做成一套新卡组。要删卡或调整顺序，请用[修改一张卡](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=fix.yml)表单。
 - **不要加别的字段。**检查脚本会拒绝它不认识的字段。
 
 ## 短片
@@ -153,7 +154,7 @@
 
 ### 3. 每段只对应一个话题 ⚙
 
-`topicId` 必须是短片所属科目下的真实话题编号。如果一段视频讲了两个话题，就切成两段，或者选它讲得最好的那个。
+`topicId` 必须是短片所属科目下的真实话题编号（英国文学的话题放在 `ENLA` 短片里）。同一个视频里，每个话题只切一段。如果一段视频讲了两个话题，就切成两段，或者选它讲得最好的那个。
 
 > ✗ **反例：**`"topicId": "states of matter"`
 >

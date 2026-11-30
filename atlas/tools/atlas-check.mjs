@@ -136,7 +136,11 @@ function checkDeck(deck, path, r, ctx) {
   }
   if (!isText(deck.strandKey)) r.error('strandKey is required (the strand of the cards\' topics)');
   if (!isText(deck.title)) r.error('title is required');
-  else if (deck.title.length > 100) r.error('title is longer than 100 characters');
+  else {
+    const same = (ctx.titlePaths.get(deck.title.trim().toLowerCase()) ?? []).filter((p) => p !== where);
+    if (same.length) r.error(`title "${deck.title}" is already used by ${same.join(', ')}; titles are unique`);
+    if (deck.title.length > 100) r.error('title is longer than 100 characters');
+  }
   textChecks('title', deck.title, r);
 
   const gcse = deck.stage !== undefined;
@@ -254,14 +258,20 @@ function checkDeck(deck, path, r, ctx) {
 /**
  * Serials on an edited deck. They are written by the weekly import and never by hand, so:
  * every serial stays unique, every serial in the merged deck is still there, no new serial
- * appears, and each card keeps its own serial at its own position. New cards go at the end,
- * without a serial. Removing or reordering cards is done by the owner, through an issue.
+ * appears, and each card keeps its own serial at its own position. Once a deck is imported
+ * (it has serials) it may change its words, not its cards: the import gate refuses a card
+ * added or removed, so a new card is a new deck. Removals go through an issue.
  */
 function checkSerials(cards, base, r) {
   const before = (Array.isArray(base.cards) ? base.cards : []).map((c) => (c && typeof c.serial === 'string' ? c.serial : null));
   const known = new Set(before.filter(Boolean));
   const now = cards.map((c) => (c && typeof c === 'object' && 'serial' in c ? c.serial : null));
   const where = new Map();
+  if (known.size > 0 && cards.length > before.length) {
+    for (let i = before.length; i < cards.length; i += 1) {
+      r.error(`card ${i + 1} · is new; a merged deck may change its words, not its cards. Put new cards in a new deck`);
+    }
+  }
   now.forEach((s, i) => {
     if (s === null || s === undefined) return;
     if (typeof s !== 'string') { r.error(`card ${i + 1} · serial must be text`); return; }
@@ -272,7 +282,7 @@ function checkSerials(cards, base, r) {
   before.forEach((s, i) => {
     if (!s || now[i] === s) return;
     if (where.has(s)) {
-      r.error(`card ${i + 1} · its serial "${s}" moved to card ${where.get(s) + 1}; keep cards in their places and add new ones at the end`);
+      r.error(`card ${i + 1} · its serial "${s}" moved to card ${where.get(s) + 1}; keep every card in its place`);
     } else if (i >= cards.length) {
       r.error(`card ${i + 1} (serial "${s}") was removed; ask for removals with the Fix a card form`);
     } else {
@@ -282,6 +292,10 @@ function checkSerials(cards, base, r) {
 }
 
 // ── Clips ─────────────────────────────────────────────────────────────────────
+
+/** Clip subjects: English literature clips file under ENLA, as in the product's clip catalogue. */
+const CLIP_SUBJECTS = ['MATH', 'ENLA', 'BIOL', 'CHEM', 'PHYS', 'HIST', 'GEOG'];
+const clipSubjectOf = (topicSubject) => (topicSubject === 'ENLI' ? 'ENLA' : topicSubject);
 
 const CLIP_KEYS = ['$schema', 'kind', 'youtubeId', 'title', 'channel', 'channelUrl', 'durationSec', 'uploadDate', 'subjectCode', 'madeBy', 'chapters'];
 const CHAPTER_KEYS = ['topicId', 'startSec', 'endSec', 'keyPoints'];
@@ -298,8 +312,9 @@ function checkClip(clip, path, r, ctx) {
     const twins = (ctx.clipPaths.get(clip.youtubeId) ?? []).filter((p) => p !== where);
     if (twins.length) r.error(`video ${clip.youtubeId} already has a clip file: ${twins.join(', ')}`);
   }
-  if (!SUBJECTS.includes(clip.subjectCode)) r.error(`subjectCode must be one of ${SUBJECTS.join(' ')}`);
-  else if (inTree && basename(dirname(path)) !== clip.subjectCode.toLowerCase()) {
+  if (!CLIP_SUBJECTS.includes(clip.subjectCode)) {
+    r.error(`subjectCode must be one of ${CLIP_SUBJECTS.join(' ')} (English literature clips use ENLA)`);
+  } else if (inTree && basename(dirname(path)) !== clip.subjectCode.toLowerCase()) {
     r.error(`a ${clip.subjectCode} clip lives in atlas/clips/${clip.subjectCode.toLowerCase()}/`);
   }
   for (const f of ['title', 'channel']) if (!isText(clip[f])) r.error(`${f} is required`);
@@ -307,7 +322,7 @@ function checkClip(clip, path, r, ctx) {
   let channelOk = false;
   try {
     const u = new URL(clip.channelUrl);
-    channelOk = u.protocol === 'https:' && /^(www\.)?youtube\.com$/.test(u.hostname) && /^\/(@|channel\/|c\/|user\/)/.test(u.pathname);
+    channelOk = clip.channelUrl.startsWith('https://www.youtube.com/@') && u.pathname.length > 2;
   } catch { /* not a URL */ }
   if (!channelOk) r.error('channelUrl must be the channel\'s https://www.youtube.com/@… link');
   if (!isInt(clip.durationSec) || clip.durationSec <= 0) r.error('durationSec must be the video length in whole seconds');
@@ -330,10 +345,10 @@ function checkClip(clip, path, r, ctx) {
     const t = topics().get(ch.topicId);
     if (!t) r.error(`${n} · topicId ${JSON.stringify(ch.topicId)} is not in atlas/topics/`);
     else {
-      if (ids.includes(t.id)) r.warn(`${n} · topic ${t.id} already has a chapter in this clip`);
+      if (ids.includes(t.id)) r.error(`${n} · topic ${t.id} already has a chapter in this video; time each topic once`);
       ids.push(t.id);
-      if (SUBJECTS.includes(clip.subjectCode) && t.subject !== clip.subjectCode) {
-        r.error(`${n} · topic ${t.id} is ${t.subject}, but the clip is ${clip.subjectCode}`);
+      if (CLIP_SUBJECTS.includes(clip.subjectCode) && clipSubjectOf(t.subject) !== clip.subjectCode) {
+        r.error(`${n} · topic ${t.id} files under ${clipSubjectOf(t.subject)}, but the clip is ${clip.subjectCode}`);
       }
     }
     if (!isInt(ch.startSec) || !isInt(ch.endSec) || ch.startSec < 0) {
@@ -366,15 +381,23 @@ function checkClip(clip, path, r, ctx) {
 function indexTree() {
   const slugPaths = new Map();
   const clipPaths = new Map();
+  const titlePaths = new Map();
   for (const p of jsonFiles(join(contentDir(), 'atlas', 'decks'))) {
     const k = basename(p, '.json');
     slugPaths.set(k, [...(slugPaths.get(k) ?? []), rel(p)]);
+    try {
+      const t = JSON.parse(readFileSync(p, 'utf8')).title;
+      if (typeof t === 'string' && t.trim()) {
+        const key = t.trim().toLowerCase();
+        titlePaths.set(key, [...(titlePaths.get(key) ?? []), rel(p)]);
+      }
+    } catch { /* a broken file is reported when it is checked */ }
   }
   for (const p of jsonFiles(join(contentDir(), 'atlas', 'clips'))) {
     const k = basename(p, '.json');
     clipPaths.set(k, [...(clipPaths.get(k) ?? []), rel(p)]);
   }
-  return { slugPaths, clipPaths };
+  return { slugPaths, clipPaths, titlePaths };
 }
 
 export function checkFile(path, tree = indexTree()) {
