@@ -57,7 +57,7 @@
 
 ### 3. 每张卡都归到真实话题 ⚙
 
-`taxonomyNode` 填 [`topics/ks3.json`](topics/ks3.json) 或 [`topics/gcse.json`](topics/gcse.json) 里的话题编号。话题必须属于卡组的科目和知识线。KS3 卡组用 7–9 年级的话题，GCSE 卡组用 10–11 年级的话题。
+`taxonomyNode` 填 [`topics/ks3.json`](topics/ks3.json) 或 [`topics/gcse.json`](topics/gcse.json) 里的话题编号。话题必须属于卡组的科目。KS3 卡组用 7–9 年级的话题，GCSE 卡组用 10–11 年级的话题。大多数卡都在卡组自己的知识线上；如果某张卡和其他卡放在一起更合适，也可以来自相邻的知识线，检查脚本会给出警告，提醒审核人留意。
 
 > ✗ **反例：**`"taxonomyNode": "photosynthesis"`
 >

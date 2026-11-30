@@ -222,7 +222,7 @@ function checkDeck(deck, path, r, ctx) {
         r.error(`${n} · topic ${t.id} is ${t.subject}, but the deck is ${deck.subjectCode}`);
       }
       if (isText(deck.strandKey) && t.strand !== deck.strandKey) {
-        r.error(`${n} · topic ${t.id} is on strand "${t.strand}", but the deck's strandKey is "${deck.strandKey}"`);
+        r.warn(`${n} · topic ${t.id} is on strand "${t.strand}", not the deck's "${deck.strandKey}"; fine if it belongs here, otherwise move it`);
       }
       if (!years.includes(t.year)) {
         r.error(`${n} · topic ${t.id} is Year ${t.year}${gcse ? '; a GCSE deck uses Year 10–11 topics' : '; a Key Stage 3 deck uses Year 7–9 topics'}`);

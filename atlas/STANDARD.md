@@ -66,8 +66,10 @@ four or more letters with the back.
 ### 3. File every card to a real topic ⚙
 
 `taxonomyNode` is a topic id from [`topics/ks3.json`](topics/ks3.json) or
-[`topics/gcse.json`](topics/gcse.json). Every topic must belong to the deck's subject and strand.
+[`topics/gcse.json`](topics/gcse.json). Every topic must belong to the deck's subject.
 A Key Stage 3 deck uses Year 7–9 topics; a GCSE deck uses Year 10–11 topics.
+Most cards sit on the deck's own strand. A card from a neighbouring strand is allowed when it
+belongs with the others; the checker shows a warning so the reviewer looks at it.
 
 > ✗ **Bad:** `"taxonomyNode": "photosynthesis"`
 >
