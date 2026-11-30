@@ -44,7 +44,7 @@ if (kind === 'deck') {
   if (!gcse && !['7', '8', '9'].includes(t.year)) fail(`Topic ${t.id} is not taught in a single year (${t.year}); pick another.`);
   const slug = opt('slug') ?? `${t.subject.toLowerCase()}-y${t.year}-${kebab(t.name)}`.slice(0, 80).replace(/-$/, '');
   if (takenSlugs().has(slug)) fail(`"${slug}" is an official Atlas slug. Pass --slug with another name.`);
-  const n = Math.min(20, Math.max(8, Number(opt('cards') ?? 10)));
+  const n = Math.min(20, Math.max(10, Number(opt('cards') ?? 10)));
   const card = { front: '', back: '', hint: '', extra: '', misconception: '', taxonomyNode: t.id };
   write(join(ATLAS, 'decks', t.subject.toLowerCase(), `${slug}.json`), {
     $schema: '../../schema/deck.schema.json',

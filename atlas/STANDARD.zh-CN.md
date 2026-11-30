@@ -18,7 +18,7 @@
 
 ## 卡组
 
-一套卡组就是一个 JSON 文件，包含 8–20 张闪卡，对应英国课程里的一条知识线：`atlas/decks/<科目>/<slug>.json`。可以从 [`examples/deck.example.json`](examples/deck.example.json) 改起，也可以运行 `node atlas/tools/new.mjs deck <话题编号>` 生成骨架。完整格式见 [`schema/deck.schema.json`](schema/deck.schema.json)。
+一套卡组就是一个 JSON 文件，包含 10–20 张闪卡，对应英国课程里的一条知识线：`atlas/decks/<科目>/<slug>.json`。可以从 [`examples/deck.example.json`](examples/deck.example.json) 改起，也可以运行 `node atlas/tools/new.mjs deck <话题编号>` 生成骨架。完整格式见 [`schema/deck.schema.json`](schema/deck.schema.json)。
 
 | 字段 | |
 |---|---|
@@ -31,7 +31,7 @@
 | `stage` | 只用于 GCSE 卡组：`"GCSE"`，此时 `yearBand` 可以是 `"10"` 或 `"11"` ⚙ |
 | `madeBy` | 你的 GitHub 用户名，不带 `@`：`["your-handle"]` ⚙ |
 | `sources` | 可选：你核对过的 BBC Bitesize 或 Oak National Academy 网页（https 链接）⚙ |
-| `cards` | 8–20 张卡 ⚙ |
+| `cards` | 10–20 张卡 ⚙ |
 
 每张卡都有 `front`（正面）、`back`（答案）、`hint`（提示）、`extra`（补充说明）和 `taxonomyNode`（话题编号），大多数卡还要有 `misconception`（常见错误）。`cardType` 可选，默认是 `basic`。
 

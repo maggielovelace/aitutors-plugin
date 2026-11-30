@@ -44,7 +44,7 @@ aitutors.me 账号用，然后把可以导入的 JSON 给我。
 
 ## `atlas` skill
 
-给想往公开 Atlas 添加内容的成年人用。在本仓库的 fork 里，AI 助手会从 [`atlas/wanted.json`](../atlas/wanted.json) 选一个话题，生成文件骨架，写好 8–20 张卡（或一个视频的各个片段），反复运行 `node atlas/tools/atlas-check.mjs` 直到显示 **All clean**，给你过目，再按模板填好并提交 Pull Request。每份内容上线前都有人审读，上线时带着你的名字。
+给想往公开 Atlas 添加内容的成年人用。在本仓库的 fork 里，AI 助手会从 [`atlas/wanted.json`](../atlas/wanted.json) 选一个话题，生成文件骨架，写好 10–20 张卡（或一个视频的各个片段），反复运行 `node atlas/tools/atlas-check.mjs` 直到显示 **All clean**，给你过目，再按模板填好并提交 Pull Request。每份内容上线前都有人审读，上线时带着你的名字。
 
 示例提示词：
 

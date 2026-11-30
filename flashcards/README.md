@@ -70,7 +70,7 @@ me a set for a Year 8 aitutors.me account, then give me the JSON to import.
 ## The `atlas` skill
 
 For adults who want to add to the public Atlas. In a fork of this repository, the agent picks a
-topic from [`atlas/wanted.json`](../atlas/wanted.json), scaffolds the file, writes 8–20 cards (or
+topic from [`atlas/wanted.json`](../atlas/wanted.json), scaffolds the file, writes 10–20 cards (or
 the chapters of one video), runs `node atlas/tools/atlas-check.mjs` until it says **All clean**,
 shows you the result, and opens the pull request with the template filled in. A person reads every
 item before it goes live with your name.

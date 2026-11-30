@@ -91,7 +91,7 @@ for (const [file, lang] of [['README.md', 'en'], ['README.zh-CN.md', 'zh']]) {
 
 // atlas/WANTED.md: every item, grouped by kind, then subject.
 const KINDS = [
-  ['deck', 'Decks wanted', 'Key Stage 3 topics with no cards yet. Make a deck of 8–20 cards.'],
+  ['deck', 'Decks wanted', 'Key Stage 3 topics with no cards yet. Make a deck of 10–20 cards.'],
   ['clips', 'Clips wanted', 'Topics with no video chapter yet. Find a good video and mark the chapters.'],
   ['review', 'Draft decks to review', 'GCSE decks no teacher has read yet. Read the cards and report anything wrong with the Fix a card form.'],
 ];

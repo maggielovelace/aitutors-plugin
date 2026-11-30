@@ -22,7 +22,7 @@ in their own aitutors.me account, where nobody else sees them. They never need G
 
 ## Decks
 
-A deck is one JSON file of 8–20 flashcards on one strand of the UK curriculum:
+A deck is one JSON file of 10–20 flashcards on one strand of the UK curriculum:
 `atlas/decks/<subject>/<slug>.json`. Start from [`examples/deck.example.json`](examples/deck.example.json),
 or run `node atlas/tools/new.mjs deck <topicId>`. The full shape is in
 [`schema/deck.schema.json`](schema/deck.schema.json).
@@ -38,7 +38,7 @@ or run `node atlas/tools/new.mjs deck <topicId>`. The full shape is in
 | `stage` | only for GCSE decks: `"GCSE"`, and then `yearBand` may be `"10"` or `"11"` ⚙ |
 | `madeBy` | your GitHub handle, without `@`: `["your-handle"]` ⚙ |
 | `sources` | optional https links to BBC Bitesize or Oak National Academy pages you checked against ⚙ |
-| `cards` | 8–20 cards ⚙ |
+| `cards` | 10–20 cards ⚙ |
 
 Each card has `front`, `back`, `hint`, `extra` and `taxonomyNode`, and most have a `misconception`.
 `cardType` is optional and defaults to `basic`.

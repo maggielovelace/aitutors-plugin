@@ -52,7 +52,7 @@
     },
     "cards": {
       "type": "array",
-      "minItems": 8,
+      "minItems": 10,
       "maxItems": 20,
       "items": { "$ref": "#/$defs/card" }
     }

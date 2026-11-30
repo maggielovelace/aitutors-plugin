@@ -159,7 +159,7 @@ function checkDeck(deck, path, r, ctx) {
   // Cards
   const cards = Array.isArray(deck.cards) ? deck.cards : null;
   if (!cards) { r.error('cards must be a list'); return; }
-  if (cards.length < 8 || cards.length > 20) r.error(`a deck holds 8–20 cards; this one has ${cards.length}`);
+  if (cards.length < 10 || cards.length > 20) r.error(`a deck holds 10–20 cards; this one has ${cards.length}`);
 
   const base = ctx.base;
   const seenFronts = new Map();

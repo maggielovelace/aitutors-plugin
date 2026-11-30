@@ -8,7 +8,7 @@ How to make one: [CONTRIBUTING.md](../CONTRIBUTING.md). The rules: [STANDARD.md]
 
 ## Decks wanted (0)
 
-Key Stage 3 topics with no cards yet. Make a deck of 8–20 cards.
+Key Stage 3 topics with no cards yet. Make a deck of 10–20 cards.
 
 None right now.
 
