@@ -167,11 +167,11 @@ No makers yet. Your name goes here when your first item is approved.
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="faculty/built/README.md"><img src="faculty/built/sheet.jpg" width="100%" alt="The brick-built faculty"></a><br><b>The brick-built faculty</b> · Eight tutors, 1,400–1,600 plates each, built in code<br><sub>↳ <a href="faculty/built/README.md"><code>faculty/built/</code></a></sub></td>
-<td width="50%" valign="top"><a href="heddy-ip/README.md#brick-built-heddy"><img src="heddy-ip/lego/renders/hero-3q.png" width="100%" alt="Brick-built Heddy"></a><br><b>Brick-built Heddy</b> · 1,446 parts, an 82-page instruction booklet<br><sub>↳ <a href="heddy-ip/README.md#brick-built-heddy"><code>heddy-ip/</code></a></sub></td>
+<td width="50%" valign="top"><a href="heddy-ip/README.md#brick-built-heddy"><img src=".github/readme/gallery/hero-3q.jpg" width="100%" alt="Brick-built Heddy"></a><br><b>Brick-built Heddy</b> · 1,446 parts, an 82-page instruction booklet<br><sub>↳ <a href="heddy-ip/README.md#brick-built-heddy"><code>heddy-ip/</code></a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="heddy-ip/lego/README.md"><img src="heddy-ip/lego/renders/exploded-labelled.png" width="100%" alt="Brick-built Heddy, exploded view"></a><br><b>How it's built</b> · Real brick geometry, designed piece by piece<br><sub>↳ <a href="heddy-ip/lego/README.md"><code>heddy-ip/lego/README.md</code></a></sub></td>
-<td width="50%" valign="top"><a href="stickers/README.md"><img src="stickers-preview.png" width="100%" alt="Heddy stickers"></a><br><b>Heddy stickers</b> · 24 crayon stickers for iMessage<br><sub>↳ <a href="stickers/README.md"><code>stickers/</code></a></sub></td>
+<td width="50%" valign="top"><a href="heddy-ip/lego/README.md"><img src=".github/readme/gallery/exploded-labelled.jpg" width="100%" alt="Brick-built Heddy, exploded view"></a><br><b>How it's built</b> · Real brick geometry, designed piece by piece<br><sub>↳ <a href="heddy-ip/lego/README.md"><code>heddy-ip/lego/README.md</code></a></sub></td>
+<td width="50%" valign="top"><a href="stickers/README.md"><img src=".github/readme/gallery/stickers-preview.jpg" width="100%" alt="Heddy stickers"></a><br><b>Heddy stickers</b> · 24 crayon stickers for iMessage<br><sub>↳ <a href="stickers/README.md"><code>stickers/</code></a></sub></td>
 </tr>
 </table>
 
@@ -179,8 +179,8 @@ No makers yet. Your name goes here when your first item is approved.
 <summary><b>More made with <code>heddy-ip</code></b></summary>
 <br>
 
-<a href="heddy-ip/COOKBOOK.md"><img src="heddy-ip/samples/wave-crayon.jpg" width="150" alt="Heddy waving, crayon style"></a>
-<a href="heddy-ip/COOKBOOK.md"><img src="heddy-ip/samples/night-observatory.jpg" width="150" alt="Heddy under the moon"></a>
+<a href="heddy-ip/COOKBOOK.md"><img src=".github/readme/gallery/wave-crayon.jpg" width="150" alt="Heddy waving, crayon style"></a>
+<a href="heddy-ip/COOKBOOK.md"><img src=".github/readme/gallery/night-observatory.jpg" width="150" alt="Heddy under the moon"></a>
 <a href="heddy-ip/README.md#ready-made-media"><img src="heddy-ip/media/gif/heddy-hop.gif" width="150" alt="Heddy hop"></a>
 <a href="heddy-ip/README.md#ready-made-media"><img src="heddy-ip/media/gif/heddy-wizard-sparkle.gif" width="150" alt="Heddy wizard sparkle"></a>
 <a href="heddy-ip/README.md#ready-made-media"><img src="heddy-ip/media/gif/heddy-night-reader.gif" width="150" alt="Heddy night reader"></a>

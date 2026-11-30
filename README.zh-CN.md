@@ -163,11 +163,11 @@ codex plugin add flashcards@aitutors-me
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="faculty/built/README.zh-CN.md"><img src="faculty/built/sheet.jpg" width="100%" alt="积木教授团"></a><br><b>积木教授团</b> · 八位导师，每位 1,400–1,600 块板件，由代码搭建<br><sub>↳ <a href="faculty/built/README.zh-CN.md"><code>faculty/built/</code></a></sub></td>
-<td width="50%" valign="top"><a href="heddy-ip/README.zh-CN.md#积木-heddy"><img src="heddy-ip/lego/renders/hero-3q.png" width="100%" alt="积木 Heddy"></a><br><b>积木 Heddy</b> · 1,446 个零件，82 页拼装说明<br><sub>↳ <a href="heddy-ip/README.zh-CN.md#积木-heddy"><code>heddy-ip/</code></a></sub></td>
+<td width="50%" valign="top"><a href="heddy-ip/README.zh-CN.md#积木-heddy"><img src=".github/readme/gallery/hero-3q.jpg" width="100%" alt="积木 Heddy"></a><br><b>积木 Heddy</b> · 1,446 个零件，82 页拼装说明<br><sub>↳ <a href="heddy-ip/README.zh-CN.md#积木-heddy"><code>heddy-ip/</code></a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="heddy-ip/lego/README.zh-CN.md"><img src="heddy-ip/lego/renders/exploded-labelled.png" width="100%" alt="积木 Heddy 拆解图"></a><br><b>拆开看结构</b> · 真实积木结构，一块块设计<br><sub>↳ <a href="heddy-ip/lego/README.zh-CN.md"><code>heddy-ip/lego/README.zh-CN.md</code></a></sub></td>
-<td width="50%" valign="top"><a href="stickers/README.zh-CN.md"><img src="stickers-preview.png" width="100%" alt="Heddy 贴纸"></a><br><b>Heddy 贴纸</b> · 24 张蜡笔风 iMessage 贴纸<br><sub>↳ <a href="stickers/README.zh-CN.md"><code>stickers/</code></a></sub></td>
+<td width="50%" valign="top"><a href="heddy-ip/lego/README.zh-CN.md"><img src=".github/readme/gallery/exploded-labelled.jpg" width="100%" alt="积木 Heddy 拆解图"></a><br><b>拆开看结构</b> · 真实积木结构，一块块设计<br><sub>↳ <a href="heddy-ip/lego/README.zh-CN.md"><code>heddy-ip/lego/README.zh-CN.md</code></a></sub></td>
+<td width="50%" valign="top"><a href="stickers/README.zh-CN.md"><img src=".github/readme/gallery/stickers-preview.jpg" width="100%" alt="Heddy 贴纸"></a><br><b>Heddy 贴纸</b> · 24 张蜡笔风 iMessage 贴纸<br><sub>↳ <a href="stickers/README.zh-CN.md"><code>stickers/</code></a></sub></td>
 </tr>
 </table>
 
@@ -175,8 +175,8 @@ codex plugin add flashcards@aitutors-me
 <summary><b>更多 <code>heddy-ip</code> 作品</b></summary>
 <br>
 
-<a href="heddy-ip/COOKBOOK.md"><img src="heddy-ip/samples/wave-crayon.jpg" width="150" alt="蜡笔风的 Heddy 在挥手"></a>
-<a href="heddy-ip/COOKBOOK.md"><img src="heddy-ip/samples/night-observatory.jpg" width="150" alt="月下的 Heddy"></a>
+<a href="heddy-ip/COOKBOOK.md"><img src=".github/readme/gallery/wave-crayon.jpg" width="150" alt="蜡笔风的 Heddy 在挥手"></a>
+<a href="heddy-ip/COOKBOOK.md"><img src=".github/readme/gallery/night-observatory.jpg" width="150" alt="月下的 Heddy"></a>
 <a href="heddy-ip/README.zh-CN.md#现成的素材"><img src="heddy-ip/media/gif/heddy-hop.gif" width="150" alt="Heddy 跳跃"></a>
 <a href="heddy-ip/README.zh-CN.md#现成的素材"><img src="heddy-ip/media/gif/heddy-wizard-sparkle.gif" width="150" alt="魔法师 Heddy"></a>
 <a href="heddy-ip/README.zh-CN.md#现成的素材"><img src="heddy-ip/media/gif/heddy-night-reader.gif" width="150" alt="夜读的 Heddy"></a>
