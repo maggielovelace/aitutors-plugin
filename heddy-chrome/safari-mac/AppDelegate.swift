@@ -3023,17 +3023,31 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         // Space holding the Dock window, and the transient popover closed as the Space slid away: the owl seemed dead.
         // So: show the panel where the click was, let its window live on full-screen Spaces, make it key, and only
         // then activate. Heddy's key window is now on this Space, so there is no other Space to switch to.
+        //
+        // A second display (2026-11-30): with "Displays have separate Spaces" each screen has its own Space, and
+        // .moveToActiveSpace sent the panel to the MAIN display's Space when the owl was clicked over a full-screen app
+        // on the other screen — so it opened where nobody could see it and the transient popover closed. The panel
+        // now joins every Space instead (canJoinAllSpaces; it excludes moveToActiveSpace), set before it is ordered in.
+        joinEverySpace(popover.contentViewController?.view.window)
         popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
         if let win = popover.contentViewController?.view.window {
-            win.collectionBehavior.insert([.fullScreenAuxiliary, .moveToActiveSpace])
+            joinEverySpace(win)
             win.makeKeyAndOrderFront(nil)
         }
         NSApp.activate(ignoringOtherApps: true)
         Task { await store.refresh() }
     }
 
+    /// The panel window lives on every Space, full-screen ones included, on whichever display the owl was clicked.
+    private func joinEverySpace(_ win: NSWindow?) {
+        guard let win else { return }
+        win.collectionBehavior.remove(.moveToActiveSpace)
+        win.collectionBehavior.insert([.canJoinAllSpaces, .fullScreenAuxiliary])
+    }
+
     // The eyes run only while the panel is on screen; Reduce Motion is read each time it opens.
     func popoverWillShow(_ notification: Notification) {
+        joinEverySpace(popover.contentViewController?.view.window)
         store.reduceMotion = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
         store.screenHeight = statusItem.button?.window?.screen?.visibleFrame.height ?? NSScreen.main?.visibleFrame.height ?? 800
         store.panelVisible = true
