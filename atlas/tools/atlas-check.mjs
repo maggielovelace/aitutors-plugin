@@ -162,7 +162,6 @@ function checkDeck(deck, path, r, ctx) {
   if (cards.length < 8 || cards.length > 20) r.error(`a deck holds 8–20 cards; this one has ${cards.length}`);
 
   const base = ctx.base;
-  const baseSerials = new Set((base?.cards ?? []).map((c) => c?.serial).filter(Boolean));
   const seenFronts = new Map();
   const nodes = new Set();
   const topicYears = new Set();
@@ -210,10 +209,7 @@ function checkDeck(deck, path, r, ctx) {
       else if (!['both', 'higher'].includes(card.tier)) r.error(`${n} · tier must be "both" or "higher"`);
     }
 
-    if (card.serial !== undefined) {
-      if (!base) r.error(`${n} · leave serial out; it is added after your deck is merged`);
-      else if (!baseSerials.has(card.serial)) r.error(`${n} · serial "${card.serial}" was not in the merged deck; serials are never edited by hand`);
-    }
+    if (card.serial !== undefined && !base) r.error(`${n} · leave serial out; it is added after your deck is merged`);
 
     if (isText(card.taxonomyNode)) {
       const t = topics().get(card.taxonomyNode);
@@ -234,6 +230,8 @@ function checkDeck(deck, path, r, ctx) {
     }
   });
 
+  if (base) checkSerials(cards, base, r);
+
   if (cards.length && withMisconception * 3 < cards.length * 2) {
     r.error(`common mistakes · ${withMisconception} of ${cards.length} cards have a misconception; at least two in three need one`);
   }
@@ -249,6 +247,36 @@ function checkDeck(deck, path, r, ctx) {
     const yText = ys.length === 1 ? `Year ${ys[0]}` : `Years ${ys[0]}–${ys[ys.length - 1]}`;
     r.ok(`topics ${[...nodes].join(' ')}, all ${yText}`);
   }
+}
+
+/**
+ * Serials on an edited deck. They are written by the weekly import and never by hand, so:
+ * every serial stays unique, every serial in the merged deck is still there, no new serial
+ * appears, and each card keeps its own serial at its own position. New cards go at the end,
+ * without a serial. Removing or reordering cards is done by the owner, through an issue.
+ */
+function checkSerials(cards, base, r) {
+  const before = (Array.isArray(base.cards) ? base.cards : []).map((c) => (c && typeof c.serial === 'string' ? c.serial : null));
+  const known = new Set(before.filter(Boolean));
+  const now = cards.map((c) => (c && typeof c === 'object' && 'serial' in c ? c.serial : null));
+  const where = new Map();
+  now.forEach((s, i) => {
+    if (s === null || s === undefined) return;
+    if (typeof s !== 'string') { r.error(`card ${i + 1} · serial must be text`); return; }
+    if (where.has(s)) r.error(`card ${i + 1} · serial "${s}" is also on card ${where.get(s) + 1}; each serial is used once`);
+    else where.set(s, i);
+    if (!known.has(s)) r.error(`card ${i + 1} · serial "${s}" is new; serials are added by the import, never by hand`);
+  });
+  before.forEach((s, i) => {
+    if (!s || now[i] === s) return;
+    if (where.has(s)) {
+      r.error(`card ${i + 1} · its serial "${s}" moved to card ${where.get(s) + 1}; keep cards in their places and add new ones at the end`);
+    } else if (i >= cards.length) {
+      r.error(`card ${i + 1} (serial "${s}") was removed; ask for removals with the Fix a card form`);
+    } else {
+      r.error(`card ${i + 1} · lost its serial "${s}"; keep it as it was`);
+    }
+  });
 }
 
 // ── Clips ─────────────────────────────────────────────────────────────────────

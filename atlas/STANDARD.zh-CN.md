@@ -126,6 +126,7 @@
 - **slug 要新。**不能和官方 Atlas 卡组（[`topics/taken-slugs.json`](topics/taken-slugs.json)）或其他社区卡组重名。
 - **同一套卡组里不能有重复的正面。**
 - **不要填 `serial`。**编号在合并后由我们添加，任何时候都不要手动改。
+- **修改已合并的卡组？**每张卡和它的编号都要留在原位。新卡加在最后，不填编号。要删卡或调整顺序，请用[修改一张卡](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=fix.yml)表单。
 - **不要加别的字段。**检查脚本会拒绝它不认识的字段。
 
 ## 短片

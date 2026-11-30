@@ -144,6 +144,7 @@ phone numbers. Nothing a parent would not want their child to read.
 - **A new slug.** It may not be an official Atlas slug ([`topics/taken-slugs.json`](topics/taken-slugs.json)) or another community deck's.
 - **No repeated fronts** in one deck.
 - **No `serial`.** Serial numbers are added after merge. Never edit one by hand.
+- **Editing a merged deck?** Keep every card, and its serial, in its place. Add new cards at the end, without a serial. To remove or reorder cards, use the [Fix a card](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=fix.yml) form.
 - **No other fields.** The checker refuses fields it does not know.
 
 ## Clips
