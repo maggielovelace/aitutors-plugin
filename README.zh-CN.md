@@ -117,14 +117,14 @@ codex plugin add flashcards@aitutors-me
 
 <table>
 <tr>
-<td align="center"><a href="faculty/built/README.zh-CN.md"><img src="faculty/built/renders/cutout/mentor.png" width="72" height="72" alt="Mentor"></a><br><b>Mentor</b><br><sub>状态</sub></td>
-<td align="center"><a href="faculty/built/README.zh-CN.md"><img src="faculty/built/renders/cutout/pi.png" width="72" height="72" alt="Pi"></a><br><b>Pi</b><br><sub>数学</sub></td>
-<td align="center"><a href="faculty/built/README.zh-CN.md"><img src="faculty/built/renders/cutout/quill.png" width="72" height="72" alt="Quill"></a><br><b>Quill</b><br><sub>英语</sub></td>
-<td align="center"><a href="faculty/built/README.zh-CN.md"><img src="faculty/built/renders/cutout/darwin.png" width="72" height="72" alt="Darwin"></a><br><b>Darwin</b><br><sub>生物</sub></td>
-<td align="center"><a href="faculty/built/README.zh-CN.md"><img src="faculty/built/renders/cutout/curie.png" width="72" height="72" alt="Curie"></a><br><b>Curie</b><br><sub>化学</sub></td>
-<td align="center"><a href="faculty/built/README.zh-CN.md"><img src="faculty/built/renders/cutout/newton.png" width="72" height="72" alt="Newton"></a><br><b>Newton</b><br><sub>物理</sub></td>
-<td align="center"><a href="faculty/built/README.zh-CN.md"><img src="faculty/built/renders/cutout/harari.png" width="72" height="72" alt="Harari"></a><br><b>Harari</b><br><sub>历史</sub></td>
-<td align="center"><a href="faculty/built/README.zh-CN.md"><img src="faculty/built/renders/cutout/mercator.png" width="72" height="72" alt="Mercator"></a><br><b>Mercator</b><br><sub>地理</sub></td>
+<td align="center"><a href="faculty/built/README.zh-CN.md"><img src=".github/readme/tutors/mentor.png" width="72" height="72" alt="Mentor"></a><br><b>Mentor</b><br><sub>状态</sub></td>
+<td align="center"><a href="faculty/built/README.zh-CN.md"><img src=".github/readme/tutors/pi.png" width="72" height="72" alt="Pi"></a><br><b>Pi</b><br><sub>数学</sub></td>
+<td align="center"><a href="faculty/built/README.zh-CN.md"><img src=".github/readme/tutors/quill.png" width="72" height="72" alt="Quill"></a><br><b>Quill</b><br><sub>英语</sub></td>
+<td align="center"><a href="faculty/built/README.zh-CN.md"><img src=".github/readme/tutors/darwin.png" width="72" height="72" alt="Darwin"></a><br><b>Darwin</b><br><sub>生物</sub></td>
+<td align="center"><a href="faculty/built/README.zh-CN.md"><img src=".github/readme/tutors/curie.png" width="72" height="72" alt="Curie"></a><br><b>Curie</b><br><sub>化学</sub></td>
+<td align="center"><a href="faculty/built/README.zh-CN.md"><img src=".github/readme/tutors/newton.png" width="72" height="72" alt="Newton"></a><br><b>Newton</b><br><sub>物理</sub></td>
+<td align="center"><a href="faculty/built/README.zh-CN.md"><img src=".github/readme/tutors/harari.png" width="72" height="72" alt="Harari"></a><br><b>Harari</b><br><sub>历史</sub></td>
+<td align="center"><a href="faculty/built/README.zh-CN.md"><img src=".github/readme/tutors/mercator.png" width="72" height="72" alt="Mercator"></a><br><b>Mercator</b><br><sub>地理</sub></td>
 </tr>
 </table>
 

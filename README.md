@@ -121,14 +121,14 @@ No makers yet. Your name goes here when your first item is approved.
 
 <table>
 <tr>
-<td align="center"><a href="faculty/built/README.md"><img src="faculty/built/renders/cutout/mentor.png" width="72" height="72" alt="Mentor"></a><br><b>Mentor</b><br><sub>wellbeing</sub></td>
-<td align="center"><a href="faculty/built/README.md"><img src="faculty/built/renders/cutout/pi.png" width="72" height="72" alt="Pi"></a><br><b>Pi</b><br><sub>maths</sub></td>
-<td align="center"><a href="faculty/built/README.md"><img src="faculty/built/renders/cutout/quill.png" width="72" height="72" alt="Quill"></a><br><b>Quill</b><br><sub>English</sub></td>
-<td align="center"><a href="faculty/built/README.md"><img src="faculty/built/renders/cutout/darwin.png" width="72" height="72" alt="Darwin"></a><br><b>Darwin</b><br><sub>biology</sub></td>
-<td align="center"><a href="faculty/built/README.md"><img src="faculty/built/renders/cutout/curie.png" width="72" height="72" alt="Curie"></a><br><b>Curie</b><br><sub>chemistry</sub></td>
-<td align="center"><a href="faculty/built/README.md"><img src="faculty/built/renders/cutout/newton.png" width="72" height="72" alt="Newton"></a><br><b>Newton</b><br><sub>physics</sub></td>
-<td align="center"><a href="faculty/built/README.md"><img src="faculty/built/renders/cutout/harari.png" width="72" height="72" alt="Harari"></a><br><b>Harari</b><br><sub>history</sub></td>
-<td align="center"><a href="faculty/built/README.md"><img src="faculty/built/renders/cutout/mercator.png" width="72" height="72" alt="Mercator"></a><br><b>Mercator</b><br><sub>geography</sub></td>
+<td align="center"><a href="faculty/built/README.md"><img src=".github/readme/tutors/mentor.png" width="72" height="72" alt="Mentor"></a><br><b>Mentor</b><br><sub>wellbeing</sub></td>
+<td align="center"><a href="faculty/built/README.md"><img src=".github/readme/tutors/pi.png" width="72" height="72" alt="Pi"></a><br><b>Pi</b><br><sub>maths</sub></td>
+<td align="center"><a href="faculty/built/README.md"><img src=".github/readme/tutors/quill.png" width="72" height="72" alt="Quill"></a><br><b>Quill</b><br><sub>English</sub></td>
+<td align="center"><a href="faculty/built/README.md"><img src=".github/readme/tutors/darwin.png" width="72" height="72" alt="Darwin"></a><br><b>Darwin</b><br><sub>biology</sub></td>
+<td align="center"><a href="faculty/built/README.md"><img src=".github/readme/tutors/curie.png" width="72" height="72" alt="Curie"></a><br><b>Curie</b><br><sub>chemistry</sub></td>
+<td align="center"><a href="faculty/built/README.md"><img src=".github/readme/tutors/newton.png" width="72" height="72" alt="Newton"></a><br><b>Newton</b><br><sub>physics</sub></td>
+<td align="center"><a href="faculty/built/README.md"><img src=".github/readme/tutors/harari.png" width="72" height="72" alt="Harari"></a><br><b>Harari</b><br><sub>history</sub></td>
+<td align="center"><a href="faculty/built/README.md"><img src=".github/readme/tutors/mercator.png" width="72" height="72" alt="Mercator"></a><br><b>Mercator</b><br><sub>geography</sub></td>
 </tr>
 </table>
 
