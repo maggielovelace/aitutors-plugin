@@ -2,29 +2,36 @@
 
 The user's fork of `maggielovelace/aitutors-plugin` is `origin`. The main repo is `upstream`.
 
-## Branch
+Two steps: **1. Set up** before you write the file, **2. Commit and open the pull request**
+once atlas-check is clean. Do step 1 once per item; it is safe to run again.
+
+## 1. Set up (once per item)
 
 ```bash
-git remote add upstream https://github.com/maggielovelace/aitutors-plugin.git 2>/dev/null
+git remote add upstream https://github.com/maggielovelace/aitutors-plugin.git 2>/dev/null || true
 git fetch upstream
-git switch -c atlas/<slug-or-youtubeId> upstream/main
+B=atlas/<slug-or-youtubeId>
+git switch "$B" 2>/dev/null || git switch -c "$B" upstream/main
 ```
 
+The last line moves to the item's branch if it exists, and makes it from `upstream/main` if not.
 One branch, one item. Never commit to `main`.
 
-## Check, commit, push
+## 2. Commit and open the pull request
+
+Check, commit and push. Do not create the branch again here.
 
 ```bash
-node atlas/tools/atlas-check.mjs --changed        # must end with "All clean."
+node atlas/tools/atlas-check.mjs --changed --base upstream/main   # must end with "All clean."
 git add atlas/decks/<subject>/<slug>.json          # or atlas/clips/<subject>/<id>.json
 git commit -m "feat(atlas): <title> deck"          # or "feat(atlas): clips for <video title>"
 git push -u origin HEAD
 ```
 
-`--changed` compares with `origin/main`. If the fork's `main` is behind, run it with
-`BASE_REF=upstream/main`.
+`--base upstream/main` compares with the main repo, which matters when the fork's own `main` is
+behind.
 
-## Open the pull request
+Then open the pull request.
 
 Fill `.github/PULL_REQUEST_TEMPLATE.md` into a file, then:
 
@@ -62,9 +69,10 @@ gh issue view <number> --repo maggielovelace/aitutors-plugin
 
 The issue names a deck slug (or a clip's YouTube id) and usually a card serial.
 
-1. **The item is in `atlas/decks/` or `atlas/clips/`:** it is a community item. Edit that file,
-   find the card by its `serial`, change only what the issue is about, and keep every `serial` as it
-   is. Run atlas-check, then open a pull request whose body starts with `Fixes #<number>`.
+1. **The item is in `atlas/decks/` or `atlas/clips/`:** it is a community item. Do step 1 with
+   the item's slug, edit that file, find the card by its `serial`, change only what the issue is
+   about, and keep every card and `serial` in its place. Then do step 2, with a pull request body
+   that starts with `Fixes #<number>`.
 2. **The item is not in the repo:** it is an official Atlas deck, which lives privately. Do not
    recreate it here. Reply on the issue with the corrected wording and how you checked it, and the
    owner will apply it.

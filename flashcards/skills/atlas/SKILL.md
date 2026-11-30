@@ -39,7 +39,7 @@ that children make cards in their own aitutors.me account instead.
 | A deck | `atlas/STANDARD.md` §Decks, `atlas/topics/*.json`, `atlas/examples/deck.example.json` |
 | Clips for a video | `atlas/STANDARD.md` §Clips, `atlas/topics/*.json`, `atlas/examples/clip.example.json` |
 | Fix a card (from an issue) | the issue, then `references/pr-flow.md` §Fixing |
-| Opening the pull request | `references/pr-flow.md` |
+| Branch, commit and pull request | `references/pr-flow.md` §1 Set up, §2 Commit and open the PR |
 | Card kinds and wording | the `flashcards` skill's `references/card-format.md` and `qa-checklist.md` |
 | Jotbook, mind map, translation | not open yet. Say so, and offer a deck or clips |
 
@@ -52,8 +52,8 @@ it is short, and the checker enforces it.
    If not: `gh repo fork maggielovelace/aitutors-plugin --clone && cd aitutors-plugin`.
 2. Check `node --version` is 18 or later. The tools need nothing else.
 3. Get the user's GitHub handle: `gh api user --jq .login`. It goes in `madeBy`.
-4. Start from fresh `main`: `git fetch upstream 2>/dev/null || git fetch origin` and branch off it
-   (see `references/pr-flow.md`).
+4. Before writing anything, make the item's branch: `references/pr-flow.md` §1 Set up.
+   Do it once per item; it is safe to run again.
 
 ## 1. Pick a topic
 
@@ -94,7 +94,7 @@ it if it is right; warnings do not block. Do not edit the tools to make a check 
 
 Show the finished cards (or chapters) as a short table and ask the user to read them. They put their
 name on it, so they must agree it is right. Only open the pull request when they say yes.
-Then follow `references/pr-flow.md`.
+Then follow `references/pr-flow.md` §2 Commit and open the PR. The branch already exists.
 
 ## Hard rules
 
