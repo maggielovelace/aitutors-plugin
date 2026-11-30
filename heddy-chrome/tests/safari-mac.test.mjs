@@ -38,13 +38,13 @@ test('packaging copies safari-mac/AppDelegate.swift over the converter\'s Mac Ap
   assert.ok(at(/node scripts\/safari-mac-app\.mjs/) < at(/node scripts\/safari-signing\.mjs/));
 });
 
-test('the Mac app and its extension become 1.1.3; iOS keeps its own version', async () => {
+test('the Mac app and its extension become 1.1.4; iOS keeps its own version', async () => {
   const { macAppProject, MAC_APP_VERSION } = await import('../scripts/safari-mac-app.mjs');
-  assert.equal(MAC_APP_VERSION, '1.1.3');
+  assert.equal(MAC_APP_VERSION, '1.1.4');
   const out = blocks(macAppProject(project()));
   for (const b of out) {
     const sdk = b.match(/SDKROOT = (\w+);/)[1];
-    assert.match(b, new RegExp(`MARKETING_VERSION = ${sdk === 'macosx' ? '1\\.1\\.3' : '1\\.0'};`), `${sdk} version`);
+    assert.match(b, new RegExp(`MARKETING_VERSION = ${sdk === 'macosx' ? '1\\.1\\.4' : '1\\.0'};`), `${sdk} version`);
   }
 });
 
@@ -430,7 +430,19 @@ test('the owl opens over a full-screen app: show and key the panel BEFORE activa
   const key = body.indexOf('makeKeyAndOrderFront');
   const activate = body.indexOf('NSApp.activate');
   assert.ok(show > 0 && key > show && activate > key, 'show, then make key, then activate — activating first jumps to the Dock window\'s Space');
-  assert.match(body, /collectionBehavior\.insert\(\[[^\]]*\.fullScreenAuxiliary/, 'the panel window may sit on a full-screen Space');
+  assert.match(s, /collectionBehavior\.insert\(\[\.canJoinAllSpaces, \.fullScreenAuxiliary\]\)/, 'the panel window may sit on a full-screen Space');
+});
+
+test('second display (owner, 2026-11-30): the panel joins every Space, never moveToActiveSpace', () => {
+  const s = swift();
+  // moveToActiveSpace sent the panel to the MAIN display's Space when the owl was clicked over a full-screen
+  // browser on the other screen: the popover opened unseen and closed. canJoinAllSpaces excludes it.
+  assert.doesNotMatch(s, /insert\(\[[^\]]*\.moveToActiveSpace/, 'never moveToActiveSpace on the panel');
+  assert.match(s, /collectionBehavior\.remove\(\.moveToActiveSpace\)/);
+  const body = s.slice(s.indexOf('private func showPanel()'), s.indexOf('func popoverWillShow'));
+  assert.ok(body.indexOf('joinEverySpace(') < body.indexOf('popover.show('), 'set before the window is ordered in, too');
+  const will = s.slice(s.indexOf('func popoverWillShow'), s.indexOf('func popoverDidClose'));
+  assert.match(will, /joinEverySpace\(/);
 });
 
 test('panel (owner, 2026-11-25): a checked-in day is a ✓, TODAY opens the calendar, ⤢ the full-screen week, times fit', () => {
