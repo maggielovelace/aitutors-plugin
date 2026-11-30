@@ -16,7 +16,7 @@ as long as you give credit.
 
 Name the makers, link to the source and say it is CC BY 4.0. For example:
 
-> "Photosynthesis and the starch test" by maggielovelace, from the
+> "Photosynthesis rate and the starch test, Year 8" by maggielovelace, from the
 > [aitutors.me Atlas](https://github.com/maggielovelace/aitutors-plugin/tree/main/atlas),
 > licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 

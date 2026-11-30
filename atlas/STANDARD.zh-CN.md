@@ -26,8 +26,8 @@
 | `slug` | 小写英文单词用连字符连起来，同时也是文件名 ⚙ |
 | `subjectCode` | `MATH` `ENLA` `ENLI` `BIOL` `CHEM` `PHYS` `HIST` `GEOG` 之一，所在文件夹是它的小写形式 ⚙ |
 | `strandKey` | 卡片所属话题的知识线，取自 `atlas/topics/` ⚙ |
-| `title` | 学生看到的标题，例如 "Photosynthesis and the starch test" |
-| `yearBand` | 可选：`"7"`、`"8"` 或 `"9"`。填了之后，每张卡的话题都必须属于这个年级 ⚙ |
+| `title` | 学生看到的标题，例如 "Photosynthesis rate and the starch test, Year 8" |
+| `yearBand` | 必填：`"7"`、`"8"` 或 `"9"`。每张卡的话题都必须属于这个年级 ⚙ |
 | `stage` | 只用于 GCSE 卡组：`"GCSE"`，此时 `yearBand` 可以是 `"10"` 或 `"11"` ⚙ |
 | `madeBy` | 你的 GitHub 用户名，不带 `@`：`["your-handle"]` ⚙ |
 | `sources` | 可选：你核对过的 BBC Bitesize 或 Oak National Academy 网页（https 链接）⚙ |
@@ -57,11 +57,11 @@
 
 ### 3. 每张卡都归到真实话题 ⚙
 
-`taxonomyNode` 填 [`topics/ks3.json`](topics/ks3.json) 或 [`topics/gcse.json`](topics/gcse.json) 里的话题编号。话题必须属于卡组的科目。KS3 卡组用 7–9 年级的话题，GCSE 卡组用 10–11 年级的话题。大多数卡都在卡组自己的知识线上；如果某张卡和其他卡放在一起更合适，也可以来自相邻的知识线，检查脚本会给出警告，提醒审核人留意。
+`taxonomyNode` 填 [`topics/ks3.json`](topics/ks3.json) 或 [`topics/gcse.json`](topics/gcse.json) 里的话题编号。话题必须和卡组的科目、知识线、年级都一致。一套卡组只覆盖一条知识线的**一个年级**：Atlas 上每条知识线都已经有一套混合年级的卡组，所以社区卡组一定要填 `yearBand`。GCSE 卡组填 `"stage": "GCSE"`，`yearBand` 填 `"10"` 或 `"11"`。
 
 > ✗ **反例：**`"taxonomyNode": "photosynthesis"`
 >
-> ✓ **正例：**`"taxonomyNode": "b14"`（光合作用的文字方程式，7 年级）
+> ✓ **正例：**`"taxonomyNode": "b15"`（光合作用的限制因素，8 年级）
 
 能的话，从 [`wanted.json`](wanted.json) 或 [WANTED.md](WANTED.md) 里挑话题——那些正是缺口。
 

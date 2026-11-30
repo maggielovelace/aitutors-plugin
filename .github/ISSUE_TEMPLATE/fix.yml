@@ -15,7 +15,7 @@ body:
     attributes:
       label: Deck
       description: The deck's slug (the last part of its link on aitutors.me), or a clip's YouTube id.
-      placeholder: biol-photosynthesis-starch-test
+      placeholder: biol-y8-photosynthesis-rate-starch-test
     validations:
       required: true
   - type: input

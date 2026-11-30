@@ -5,7 +5,7 @@
   "description": "One community flashcard deck for the aitutors.me Atlas. The shape only; atlas/tools/atlas-check.mjs also checks the rules in atlas/STANDARD.md (one fact per card, no hint leak, real topics, common mistakes).",
   "type": "object",
   "additionalProperties": false,
-  "required": ["kind", "slug", "subjectCode", "strandKey", "title", "madeBy", "cards"],
+  "required": ["kind", "slug", "subjectCode", "strandKey", "title", "yearBand", "madeBy", "cards"],
   "properties": {
     "$schema": { "type": "string" },
     "kind": { "const": "deck" },
@@ -27,7 +27,7 @@
     },
     "title": { "type": "string", "minLength": 1, "maxLength": 100 },
     "yearBand": {
-      "description": "Optional. If set, every card's topic must be in this year. Key Stage 3: 7, 8 or 9. GCSE (with stage): 10 or 11.",
+      "description": "Required. Every card's topic must be in this year. Key Stage 3: 7, 8 or 9. GCSE (with stage): 10 or 11.",
       "type": "string",
       "enum": ["7", "8", "9", "10", "11"]
     },

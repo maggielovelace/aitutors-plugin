@@ -32,9 +32,9 @@ or run `node atlas/tools/new.mjs deck <topicId>`. The full shape is in
 | `kind` | `"deck"` |
 | `slug` | lower-case words joined by hyphens, also the file name ⚙ |
 | `subjectCode` | `MATH` `ENLA` `ENLI` `BIOL` `CHEM` `PHYS` `HIST` `GEOG`, and the folder is its lower-case form ⚙ |
-| `strandKey` | the strand of the cards' topics, from `atlas/topics/` ⚙ |
-| `title` | what a student sees, e.g. "Photosynthesis and the starch test" |
-| `yearBand` | optional: `"7"`, `"8"` or `"9"`. If set, every card's topic is in that year ⚙ |
+| `strandKey` | the strand of every card's topic, from `atlas/topics/` ⚙ |
+| `title` | what a student sees, e.g. "Photosynthesis rate and the starch test, Year 8" |
+| `yearBand` | required: `"7"`, `"8"` or `"9"`. Every card's topic is in that year ⚙ |
 | `stage` | only for GCSE decks: `"GCSE"`, and then `yearBand` may be `"10"` or `"11"` ⚙ |
 | `madeBy` | your GitHub handle, without `@`: `["your-handle"]` ⚙ |
 | `sources` | optional https links to BBC Bitesize or Oak National Academy pages you checked against ⚙ |
@@ -66,14 +66,14 @@ four or more letters with the back.
 ### 3. File every card to a real topic ⚙
 
 `taxonomyNode` is a topic id from [`topics/ks3.json`](topics/ks3.json) or
-[`topics/gcse.json`](topics/gcse.json). Every topic must belong to the deck's subject.
-A Key Stage 3 deck uses Year 7–9 topics; a GCSE deck uses Year 10–11 topics.
-Most cards sit on the deck's own strand. A card from a neighbouring strand is allowed when it
-belongs with the others; the checker shows a warning so the reviewer looks at it.
+[`topics/gcse.json`](topics/gcse.json). Every topic must have the deck's subject, strand and year.
+A deck covers **one year** of one strand: every strand already has its mixed-year deck on the
+Atlas, so a community deck always sets `yearBand`. A GCSE deck sets `"stage": "GCSE"` and a
+`yearBand` of `"10"` or `"11"`.
 
 > ✗ **Bad:** `"taxonomyNode": "photosynthesis"`
 >
-> ✓ **Good:** `"taxonomyNode": "b14"` (Photosynthesis, the word equation, Year 7)
+> ✓ **Good:** `"taxonomyNode": "b15"` (Limiting factors for photosynthesis, Year 8)
 
 Pick a topic from [`wanted.json`](wanted.json) or [WANTED.md](WANTED.md) if you can. Those are the gaps.
 

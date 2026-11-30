@@ -145,8 +145,10 @@ function checkDeck(deck, path, r, ctx) {
   if (deck.yearBand !== undefined && !years.includes(deck.yearBand)) {
     r.error(`yearBand must be ${years.map((y) => `"${y}"`).join(', ')}${gcse ? ' for a GCSE deck' : ' (add "stage": "GCSE" for Years 10–11)'}`);
   }
-  if (deck.yearBand === undefined && isText(deck.title) && /\bYear\s*\d/i.test(deck.title)) {
-    r.warn('the title names a year but yearBand is not set');
+  // Every strand already has its one mixed-year deck, and the product allows only one per strand,
+  // so a community deck always names its year.
+  if (deck.yearBand === undefined) {
+    r.error(`yearBand is required: ${years.map((y) => `"${y}"`).join(', ')}${gcse ? '' : ' (every strand already has its mixed-year deck)'}`);
   }
   makersCheck(deck, r);
   if (deck.sources !== undefined) {
@@ -220,7 +222,7 @@ function checkDeck(deck, path, r, ctx) {
         r.error(`${n} · topic ${t.id} is ${t.subject}, but the deck is ${deck.subjectCode}`);
       }
       if (isText(deck.strandKey) && t.strand !== deck.strandKey) {
-        r.warn(`${n} · topic ${t.id} is on strand "${t.strand}", not the deck's "${deck.strandKey}"; fine if it belongs here, otherwise move it`);
+        r.error(`${n} · topic ${t.id} is on strand "${t.strand}", but the deck's strandKey is "${deck.strandKey}"`);
       }
       if (!years.includes(t.year)) {
         r.error(`${n} · topic ${t.id} is Year ${t.year}${gcse ? '; a GCSE deck uses Year 10–11 topics' : '; a Key Stage 3 deck uses Year 7–9 topics'}`);

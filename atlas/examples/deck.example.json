@@ -1,44 +1,47 @@
 {
   "$schema": "../schema/deck.schema.json",
   "kind": "deck",
-  "slug": "biol-photosynthesis-starch-test",
+  "slug": "biol-y8-photosynthesis-rate-starch-test",
   "subjectCode": "BIOL",
   "strandKey": "cells-organisation",
-  "title": "Photosynthesis and the starch test",
-  "madeBy": ["maggielovelace"],
+  "title": "Photosynthesis rate and the starch test, Year 8",
+  "yearBand": "8",
+  "madeBy": [
+    "maggielovelace"
+  ],
   "cards": [
     {
-      "front": "What gas do plants take in for photosynthesis?",
-      "back": "Carbon dioxide",
-      "hint": "Animals breathe this gas out.",
-      "extra": "It enters the leaf through tiny pores called stomata, mostly on the underside of the leaf.",
-      "misconception": "Plants do not take in oxygen to make food. Oxygen is what photosynthesis gives out.",
-      "taxonomyNode": "b14"
+      "front": "As light intensity rises, what happens to the rate of photosynthesis until another factor limits it?",
+      "back": "It increases.",
+      "hint": "More energy arriving means more food made.",
+      "extra": "On a graph of rate against light intensity, the line rises and then flattens.",
+      "misconception": "The rate does not keep rising for ever. It levels off when something else runs short.",
+      "taxonomyNode": "b15"
     },
     {
-      "front": "What gas do plants give out during photosynthesis?",
-      "back": "Oxygen",
-      "hint": "The gas you need to stay alive.",
-      "extra": "The oxygen comes from the water the plant takes in, not from the carbon dioxide.",
-      "misconception": "Plants respire all the time too, so they also use some of this gas. In bright light they make far more than they use.",
-      "taxonomyNode": "b14"
+      "front": "On a graph of rate against carbon dioxide concentration, what does the flat part of the line show?",
+      "back": "Another factor, such as light or temperature, is now limiting the rate.",
+      "hint": "Adding more of the gas has stopped helping.",
+      "extra": "To raise the rate again, increase whichever factor is now in shortest supply.",
+      "misconception": "A flat line does not mean photosynthesis has stopped. It is still going on at a steady rate.",
+      "taxonomyNode": "b15"
     },
     {
-      "front": "Photosynthesis: carbon dioxide + water → {{glucose}} + oxygen",
-      "back": "glucose",
-      "hint": "A sugar the plant can store as starch.",
-      "extra": "Light is written above the arrow, not as a reactant, because light is energy rather than a substance.",
-      "misconception": "Plants do not take this sugar up from the soil. They make it in their leaves.",
-      "taxonomyNode": "b14",
+      "front": "Why does moving a lamp closer to some pondweed increase the bubbles it gives off?",
+      "back": "More light reaches the plant, so it photosynthesises faster and releases more oxygen.",
+      "hint": "Think about what the lamp supplies to the leaves.",
+      "extra": "Counting bubbles per minute is a simple way to compare rates of photosynthesis.",
+      "misconception": "The bubbles are oxygen, not carbon dioxide.",
+      "taxonomyNode": "b15"
+    },
+    {
+      "front": "Light intensity, carbon dioxide concentration and {{temperature}} can each limit the rate of photosynthesis.",
+      "back": "temperature",
+      "hint": "Warmth speeds up the enzymes.",
+      "extra": "Whichever of the three is in shortest supply sets the rate.",
+      "misconception": "Oxygen is not one of them: photosynthesis makes it, it does not use it.",
+      "taxonomyNode": "b15",
       "cardType": "cloze"
-    },
-    {
-      "front": "Which green pigment absorbs light for photosynthesis?",
-      "back": "Chlorophyll",
-      "hint": "It gives leaves their colour.",
-      "extra": "It is found in chloroplasts and absorbs mostly red and blue light.",
-      "misconception": "Leaves look green because the pigment reflects green light, not because it absorbs it.",
-      "taxonomyNode": "b14"
     },
     {
       "front": "What is a limiting factor in photosynthesis?",

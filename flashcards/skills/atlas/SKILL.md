@@ -66,8 +66,9 @@ it is short, and the checker enforces it.
 ## 2. Make the file
 
 **A deck:** `node atlas/tools/new.mjs deck <topicId> --by <handle>` writes a skeleton in
-`atlas/decks/<subject>/`. Fill 10–20 cards. A deck may use several topics, in the right years and
-mostly on the deck's strand (STANDARD §3; a card from another strand is a warning, not an error). Then:
+`atlas/decks/<subject>/`. Fill 10–20 cards. A deck covers one year of one strand: set `yearBand`, and
+every card's topic must match the deck's subject, strand and year (STANDARD §3). It may use several
+such topics. Then:
 
 - One fact per card. A hint that narrows the search and shares no 4+ letter word with the back.
 - `hint`, `extra` and `taxonomyNode` on every card; a `misconception` on at least two in three.
