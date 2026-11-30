@@ -1,0 +1,35 @@
+name: Fix a card
+description: Something is wrong in an Atlas card or clip. Tell us and we will fix it.
+title: "Fix: "
+labels: ["atlas", "fix"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Every report is read by a person. The **Suggest a fix** link on a card at
+        [aitutors.me/atlas](https://aitutors.me/atlas) fills in the first two boxes for you.
+
+        Please do not include anyone's personal details.
+  - type: input
+    id: deck
+    attributes:
+      label: Deck
+      description: The deck's slug (the last part of its link on aitutors.me), or a clip's YouTube id.
+      placeholder: biol-photosynthesis-starch-test
+    validations:
+      required: true
+  - type: input
+    id: card
+    attributes:
+      label: Card
+      description: The card's serial number, shown on the card. Leave blank if it is the whole deck.
+      placeholder: KS3-BIOL-CEL-0019
+    validations:
+      required: false
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: What the card says, what it should say, and how you know. A link to BBC Bitesize, Oak National Academy or an exam board helps.
+    validations:
+      required: true

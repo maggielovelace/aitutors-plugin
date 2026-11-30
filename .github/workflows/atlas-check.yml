@@ -1,0 +1,59 @@
+# Checks every pull request that touches atlas/.
+#
+# Runs on `pull_request`, never `pull_request_target`: a fork's code runs with a
+# read-only token and no secrets. Nothing is installed; the tools are plain Node.
+name: Atlas check
+
+on:
+  pull_request:
+    paths: ["atlas/**"]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: atlas-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BASE_REF: origin/${{ github.base_ref }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # A fork may only add or edit atlas/decks/** and atlas/clips/**.
+      # Branches in this repo belong to maintainers, so they skip it.
+      - name: Scope
+        env:
+          ALLOW_ALL: ${{ github.event.pull_request.head.repo.fork && '0' || '1' }}
+        run: node atlas/tools/scope-check.mjs
+
+      - name: Check changed decks and clips
+        run: node atlas/tools/atlas-check.mjs --changed
+
+      - name: Decide labels
+        id: label
+        if: always()
+        run: node atlas/tools/label.mjs
+
+      # A fork's token is read-only under pull_request, so labels apply only to
+      # branches in this repo. The decision is in the job summary either way.
+      - name: Apply labels
+        if: always() && steps.label.outputs.labels != '' && !github.event.pull_request.head.repo.fork
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          LABELS: ${{ steps.label.outputs.labels }}
+        run: gh pr edit "$PR" --repo "$GITHUB_REPOSITORY" --add-label "$LABELS"

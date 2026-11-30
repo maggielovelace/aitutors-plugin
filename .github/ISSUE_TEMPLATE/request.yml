@@ -1,0 +1,43 @@
+name: Claim or request a topic
+description: Say you are making a deck or clips for a topic, so nobody else starts the same one. Or ask for a topic.
+title: "Atlas: "
+labels: ["atlas", "request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The links in [WANTED.md](https://github.com/maggielovelace/aitutors-plugin/blob/main/atlas/WANTED.md)
+        fill in the topic for you. How to make one: [CONTRIBUTING.md](https://github.com/maggielovelace/aitutors-plugin/blob/main/CONTRIBUTING.md).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this?
+      options:
+        - I am making a deck
+        - I am making clips
+        - I am reviewing a draft deck
+        - I would like someone to make this
+    validations:
+      required: true
+  - type: input
+    id: topic
+    attributes:
+      label: Topic id
+      description: From atlas/topics/ks3.json or gcse.json, e.g. b15. Leave blank if you do not know it.
+      placeholder: b15
+    validations:
+      required: false
+  - type: input
+    id: deck
+    attributes:
+      label: Deck slug
+      description: Only for a draft deck you are reviewing.
+    validations:
+      required: false
+  - type: textarea
+    id: details
+    attributes:
+      label: Anything else?
+      description: For a request, say which year and what is missing.
+    validations:
+      required: false
