@@ -1,317 +1,202 @@
-# AI Tutors —— ChatGPT 与 Codex plugin
+<a id="top"></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/banner-dark.zh-CN.svg">
+  <img src=".github/readme/banner-light.zh-CN.svg" width="100%" alt="AI Tutors · 开放插件 · Atlas 学习库">
+</picture>
+
+[![atlas: CC BY 4.0](https://img.shields.io/badge/atlas-CC%20BY%204.0-1f8a5b)](atlas/LICENSE.md)
+[![makers](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmaggielovelace%2Faitutors-plugin%2Fmain%2Fatlas%2Fmakers.json&query=%24.counts.makers&label=makers&color=b4690e)](#makers)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-1a7f37)](CONTRIBUTING.zh-CN.md)
 
 [English](README.md) · **简体中文**
 
-把 [aitutors.me](https://aitutors.me) 的导师装进 **ChatGPT** 或 **Codex**。
+八位面向英国中学生的 AI 导师，以及 **Atlas**：一个免费学习库，有闪卡、短片和 Jotbook，任何人都能用自己的 AI 助手往里添加内容。
 
-本仓库只放 plugin 清单文件——导师本身运行在 `https://aitutors.me/mcp`。
-这里没有需要编译的东西，也没有要运行的代码。
+**跳转** · [参与制作](#contribute) · [征集中](#wanted) · [规则](#rules) · [导师](#tutors) · [技能](#skills) · [品牌素材](#brand) · [许可](#licences)
 
----
+| 我想…… | 去这里 |
+|---|---|
+| <img src=".github/readme/icons/creators.svg" width="20" height="20" alt=""> 为 Atlas 做卡组或短片 | [参与制作 Atlas](#contribute) |
+| <img src=".github/readme/icons/heddy.svg" width="20" height="20" alt=""> 在 Claude、ChatGPT 或 Codex 里使用导师 | [使用 AI 导师](#tutors) |
+| <img src=".github/readme/icons/model.svg" width="20" height="20" alt=""> 使用 Heddy 图片、教授模型或 AI 技能 | [技能与品牌素材](#skills) |
 
-## 这是什么
+<a id="contribute"></a>
 
-[![学在问中 —— Heddy 带你认识 aitutors.me](https://img.youtube.com/vi/dYcVJzJRccg/maxresdefault.jpg)](https://www.youtube.com/watch?v=dYcVJzJRccg)
+## <img src=".github/readme/icons/globe.svg" width="24" height="24" alt=""> 参与制作 Atlas
 
-*Heddy 用中文介绍 aitutors.me：导师怎么带孩子学，家长这边看到什么。*
+> **一句话** · 你的 AI 助手做文件，机器人检查，再由人审读，然后带着你的名字上架 [aitutors.me/atlas](https://aitutors.me/zh/atlas)。
 
----
-
-## 安装
-
-### ChatGPT（Work）或 ChatGPT 桌面版
-
-1. 打开 **Plugins** → **Add plugin marketplace**
-2. 在 **Source** 里粘贴本仓库地址：
-   ```
-   https://github.com/maggielovelace/aitutors-plugin
-   ```
-3. 添加 marketplace，然后 **Install** 安装 *AI Tutors*
-4. 出现提示时，用您的 aitutors.me 账号登录
-
-Plugins 只在网页版的 **ChatGPT Work** 和桌面版里可用，
-在 Chat 标签页、IDE 扩展和手机上都没有。
-
-### Codex CLI
+### 快速开始
 
 ```bash
-codex plugin marketplace add https://github.com/maggielovelace/aitutors-plugin
-codex plugin add aitutors@aitutors-me
-codex mcp login aitutors
+claude plugin marketplace add maggielovelace/aitutors-plugin
+claude plugin install flashcards@aitutors-me
+gh repo fork maggielovelace/aitutors-plugin --clone
+cd aitutors-plugin && claude
 ```
 
-最后一条命令会自动打开 aitutors.me 的登录页面。
+然后说：*make an Atlas deck: Year 8 biology, photosynthesis*
 
-### 不用 marketplace
-
-任何支持 OAuth 的 MCP 客户端都可以直接连：
-
-```
-https://aitutors.me/mcp
-```
-
-图文教程：[Claude](https://aitutors.me/zh/install) ·
-[ChatGPT](https://aitutors.me/zh/chatgpt) ·
-[Claude Code 与 Codex](https://aitutors.me/zh/agent-setup)
-
----
-
-## 装好之后有什么
-
-Mentor 负责每天的开场问候，再把孩子交给对应科目的导师——
-**Pi 教授**（数学）、**Quill 教授**（英语）、**Darwin 教授**（生物）、
-**Curie 教授**（化学）、**Newton 教授**（物理）、**Harari 教授**（历史）、
-**Mercator 教授**（地理）。
-
-学习记录、闪卡和进度都存在同一个账号下，和 aitutors.me 家长面板是同一份数据——
-在 ChatGPT 里做的功课，家长那边看得到。
-
-## 使用条件
-
-需要一份有效的 [aitutors.me](https://aitutors.me) 订阅。
-plugin 登录的是您已有的账号，它不会帮您注册新账号。
-
-## Heddy for Chrome
-
-**收下你找到的东西。** 一个小小的 Chrome 扩展程序，在每个 YouTube 视频页上加
-**和 Heddy 一起看** 和 **放进「我的短片」** 两个按钮。它不保存账号或密钥，自己
-也不发任何网络请求：每次点按钮，都会在 aitutors.me 上打开一个窗口，把视频存进
-孩子自己的账号。代码在 [`heddy-chrome/`](heddy-chrome/) 文件夹里，有自己的
-说明（[README.zh-CN.md](heddy-chrome/README.zh-CN.md)）、隐私说明、测试和 MIT
-许可。ChatGPT 和 Codex 只读取 plugin 清单，所以这个文件夹不影响 plugin 安装。
-
----
-
-## Skills —— Heddy IP（品牌插画）
-
-本仓库还带一个 **`heddy-ip`** agent skill：生成 **Heddy**——aitutors.me 的雪鸮吉祥物——
-的品牌图片、透明贴纸和短视频，并且始终保持角色身份一致（锁定的角色 DNA、冻结的参考图、
-提示词模板，以及一套带修复规则的 QA 检查）。生成图片需要 `GEMINI_API_KEY`。
-使用手册：[`heddy-ip/COOKBOOK.md`](heddy-ip/COOKBOOK.md)（英文）。
-
-无论换什么动作、场景或画法，都是同一只猫头鹰：不对称的琥珀色眼睛（左眼更大）、
-小小的琥珀色菱形喙、绿色星徽、头顶的绒毛。这份一致性本身就是产品——
-这个 skill 存在的意义，就是让「画着画着变成另一只鸟」不可能发生。
-
-| | |
-|:---:|:---:|
-| ![Heddy 在树枝上挥手](heddy-ip/samples/wave-crayon.jpg) | ![月下的 Heddy](heddy-ip/samples/night-observatory.jpg) |
-| *社交配图——蜡笔绘本画风* | *夜景——同一套 DNA，深色背景规则* |
-
-### 现成的素材
-
-[`heddy-ip/media/`](heddy-ip/media/) 里带了一套起步素材库：循环 GIF（按运动 DNA
-生成的动画 + 短片剪辑）、各种状态与穿搭的独立 SVG、试播短片及其分段 MP4，
-以及四张画风方向样张。完整的 369 个文件素材库存放在团队共享的 Drive 文件夹里。
-
-| | | |
-|:---:|:---:|:---:|
-| ![Heddy 跳跃](heddy-ip/media/gif/heddy-hop.gif) | ![雪中的 Heddy](heddy-ip/media/gif/heddy-winter-snow.gif) | ![夜读的 Heddy](heddy-ip/media/gif/heddy-night-reader.gif) |
-| *跳跃（运动 DNA）* | *冬日飘雪* | *夜读* |
-
-### 能用来做什么
-
-- **博客与文章配图**——把文章交给它：它会找出最值得配图的 3–6 个观点，先给分镜清单，
-  再一张一张生成，让 Heddy「演出」每个概念，而不是站在旁边当装饰。
-- **社交媒体图片**——动态图（1:1 / 4:5）、故事和短视频封面（9:16，含安全区）、
-  OG 卡片（16:9）、X 横幅——各平台的尺寸规则都写在 skill 里。
-- **透明贴纸**——各种姿势的 Heddy 透明 PNG，可以贴到截图、封面和幻灯片上
-  （`--cutout` 会自动把背景抠成透明）。
-- **表情与姿势图鉴**——三种状态（rest / focus / ready）、安静的庆祝动作、
-  以及全部服装配件，做成带标注的网格图：
-
-  ![Heddy 表情图鉴——状态与庆祝](heddy-ip/skills/heddy-ip/assets/heddy-storybook/expressions.jpg)
-
-  ![Heddy 姿势图鉴](heddy-ip/skills/heddy-ip/assets/heddy-storybook/poses.jpg)
-
-- **短视频**——按 10 秒一段的旁白节奏生成（先配音、每段一张风格基准图、
-  每段过一遍角色一致性检查），最后在剪辑里合成。
-- **身份修复**——一张图只错了一个特征（喙画弯了、两眼画一样大），
-  就只改那一处，绝不重新设计角色。
-
-每次生成都以冻结的身份基准图
-（[`reference.jpg`](heddy-ip/skills/heddy-ip/assets/heddy-storybook/reference.jpg)）为条件；
-每次交付都要过 QA 清单：先看这张图讲没讲清那一个观点，再逐项核对身份特征，最后检查结构。
-
-### Claude Code
-
-```bash
-/plugin marketplace add maggielovelace/aitutors-plugin
-/plugin install heddy-ip@aitutors-me
-```
-
-### Codex CLI
-
-```bash
-codex plugin marketplace add https://github.com/maggielovelace/aitutors-plugin
-codex plugin add heddy-ip@aitutors-me
-```
-
-### Hermes Agent
-
-```bash
-git clone https://github.com/maggielovelace/aitutors-plugin /tmp/aitutors-plugin
-cp -R /tmp/aitutors-plugin/heddy-ip/skills/heddy-ip ~/.hermes/skills/creative/heddy-ip
-hermes skills list | grep heddy-ip
-```
-
-Hermes 第一次加载时会提示您输入 `GEMINI_API_KEY`
-（SKILL.md 通过 `required_environment_variables` 声明了它）。
-
-### OpenClaw / Pi / 任何支持 SKILL.md 的 agent
-
-skill 本身就是一个独立文件夹——`heddy-ip/skills/heddy-ip/`
-（SKILL.md + 参考文档 + 冻结的参考图 + 一个纯标准库的 Python 生成脚本）。
-拷到 agent 的 skills 目录即可；OpenClaw 的元数据（emoji、`requires.bins`）
-写在 SKILL.md 的 frontmatter 里，任何能读 SKILL.md 的 agent 都能直接用。
-
-> **角色版权说明：**Heddy 角色本身、角色 DNA 和参考图都是 aitutors.me 的品牌资产。
-> 公开这个 skill 是为了让**替 aitutors.me 工作**的 agent 能产出品牌素材——
-> 不代表授权把这个角色用在其他产品上。详见 [LICENSE](LICENSE)。
-
----
-
-## Skills —— Flashcards（卡片创作）
-
-本仓库还带一个 **`flashcards`** agent skill：教会 LLM 把笔记、课本内容或一个主题，
-变成符合 **aitutors.me 自有格式** 的抽认卡——和 aitutors.me 的导师、以及孩子自己
-在网站上做卡片用的是同一套格式，所以生成出来的卡片能一次通过 aitutors.me 的质检。
-这个 skill 不需要 API key，不需要账号，本身也不发起任何网络请求——只生成一段 JSON，
-到此为止。
-
-和 `heddy-ip` 不一样，这个 skill **只管格式和质检**——不含任何教学逻辑、提示阶梯，
-也不带任何课程内容。它按 MIT 协议开源（见 [LICENSE](LICENSE) 里 "flashcards" 那一段），
-因为「一份抽认卡的 JSON 格式规范」本身没有什么需要保密的。
-
-### 它教 LLM 做什么
-
-- **六种卡片类型**，各有各的用途——`basic`（一问一答）、`basic_reversed`
-  （一条笔记变成两张独立排期的卡片，适合单词和名词）、`type_in`
-  （先自己打出答案再看结果，适合简短且答案固定的内容）、`cloze`
-  （填一个空）、`cloze_multi`（填多个空，每个空自动变成一张独立的卡）。
-  `image_occlusion` 只做说明，不会被这个 skill 生成——那是留给 aitutors.me
-  自己的标准图表用的。
-- **「一张卡一个知识点」规则**——和 aitutors.me 质检用的判定逻辑一致，
-  所以一个要求「说出三种细胞器」的问题，会先被拆开，而不是被直接拒绝。
-- **提示不能泄题的规则**——提示语里不能出现答案中 4 个字母以上的重复词；
-  skill 写的提示是帮你缩小范围，而不是直接告诉你答案。
-- **导入界面要求的精确 JSON 格式**，包括每批最多 8 张卡的上限，
-  以及卡片更多时该怎么办（拆成几批）。
-
-完整格式和示例：[`flashcards/skills/flashcards/references/card-format.md`](flashcards/skills/flashcards/references/card-format.md)（英文）。
-质检规则详解：[`flashcards/skills/flashcards/references/qa-checklist.md`](flashcards/skills/flashcards/references/qa-checklist.md)（英文）。
-
-### 怎么用
-
-1. 把你的材料给 agent（粘贴笔记、描述一个主题，或者给它一页课本内容），
-   让它使用 `flashcards` 这个 skill。
-2. 它会阅读材料，拆成一个个只考一个知识点的问题，给每个知识点选一种卡片类型，
-   检查每条提示有没有泄题，并把这一批控制在 8 张以内。
-3. 它会给你**一段 JSON**——agent 这边的工作到此结束。
-4. 把这段 JSON 拿到 **[aitutors.me/study/cards/new/import](https://aitutors.me/study/cards/new/import)**
-   （需要一个已开通科目的 aitutors.me 账号），粘贴进去，确认预览无误。
-   卡片会直接进入你自己的练习卡堆——没有其他任何人能看到，
-   而且在你第一次被打分之前，这些都还是可以修改的草稿。
-
-示例提示词：
-
-```text
-用 flashcards 这个 skill，把这份关于水循环的笔记做成卡片——给一个八年级的
-aitutors.me 账号用，然后把可以导入的 JSON 给我。
-```
-
-### Claude Code
-
-```bash
-/plugin marketplace add maggielovelace/aitutors-plugin
-/plugin install flashcards@aitutors-me
-```
-
-### Codex CLI
+<a id="using-codex-instead"></a>
+<details>
+<summary><b>改用 Codex</b></summary>
 
 ```bash
 codex plugin marketplace add https://github.com/maggielovelace/aitutors-plugin
 codex plugin add flashcards@aitutors-me
 ```
 
-### Hermes Agent
+然后照上面的步骤 fork 并克隆仓库，在文件夹里运行 `codex`。
 
-```bash
-git clone https://github.com/maggielovelace/aitutors-plugin /tmp/aitutors-plugin
-cp -R /tmp/aitutors-plugin/flashcards/skills/flashcards ~/.hermes/skills/education/flashcards
-hermes skills list | grep flashcards
-```
+</details>
 
-不需要任何环境变量——这个 skill 只生成 JSON。
+<details>
+<summary><b>手动制作</b></summary>
 
-### OpenClaw / Pi / 任何支持 SKILL.md 的 agent
+从 [`atlas/examples/`](atlas/examples/) 复制一个文件来改，提交 Pull Request 前运行 `node atlas/tools/atlas-check.mjs`。
 
-skill 本身就是一个独立文件夹——`flashcards/skills/flashcards/`
-（SKILL.md + 参考文档，没有脚本，没有素材）。拷到 agent 的 skills 目录即可；
-OpenClaw 的元数据（emoji）写在 SKILL.md 的 frontmatter 里，
-任何能读 SKILL.md 的 agent 都能直接用。
+</details>
 
-## 海迪贴纸
+<sub>分步说明，以及提交 Pull Request 之后会发生什么：[CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md)</sub>
 
-![海迪贴纸](stickers-preview.png)
+### 你可以做什么
 
-24 张手绘蜡笔风的海迪（aitutors.me 的猫头鹰）贴纸，适用于 iPhone、iPad 和 Mac
-的 iMessage。**Heddy Stickers 即将登陆 App Store。** 透明 PNG 见
-[`stickers/`](stickers/)，仅供个人聊天使用（[使用条款](stickers/LICENSE.md)）。
+| | | |
+|:-:|---|---|
+| <img src=".github/readme/icons/decks.svg" width="22" height="22" alt=""> | **卡组** | ✅ 开放 |
+| <img src=".github/readme/icons/clips.svg" width="22" height="22" alt=""> | **短片** | ✅ 开放 |
+| <img src=".github/readme/icons/jotbooks.svg" width="22" height="22" alt=""> | Jotbook · 思维导图 | 即将开放 |
+| <img src=".github/readme/icons/zh.svg" width="22" height="22" alt=""> | 中文翻译 | 即将开放 |
+| <img src=".github/readme/icons/board.svg" width="22" height="22" alt=""> | 白板演示 · 3D 积木模型 | 以后 |
 
-## 积木教授团
+<a id="wanted"></a>
 
-![积木教授团](faculty/faculty-preview.jpg)
+### 本周征集
 
-八位 AI 导师（Mentor 和七位教授）做成积木半身像，和乐高海迪生活在同一个世界里。每位手里都拿着一件
-代表自己的东西：Pi 的一杯茶、Curie 的护目镜、Newton 的苹果。全部是原创角色，出现的地方都会标明
-「AI 导师」。米色底和透明背景的头像都在 [`faculty/`](faculty/)，仅限个人使用（[条款](faculty/LICENSE.md)）。
+<!-- atlas:wanted:start -->
+|  | 话题 | 年级 | 需要 |
+|:-:|---|:-:|---|
+| <img src=".github/readme/icons/clips.svg" width="20" height="20" alt=""> | [Inverse operations](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=request.yml&topic=m11) | 7 | 短片 |
+| <img src=".github/readme/icons/eye.svg" width="20" height="20" alt=""> | [Algebra, Year 10: brackets, formulae and identities](https://aitutors.me/atlas/decks/math-algebra-y10-brackets-identities) | 10 | 审核 |
+| <img src=".github/readme/icons/clips.svg" width="20" height="20" alt=""> | [Multiplication & division fluency](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=request.yml&topic=m21) | 7 | 短片 |
+| <img src=".github/readme/icons/eye.svg" width="20" height="20" alt=""> | [Algebra, Year 10: quadratic, cubic and exponential graphs](https://aitutors.me/atlas/decks/math-algebra-y10-curves) | 10 | 审核 |
+| <img src=".github/readme/icons/clips.svg" width="20" height="20" alt=""> | [Rounding to powers of ten](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=request.yml&topic=m22) | 7 | 短片 |
 
-## 用真实积木搭出来的教授团
+<sub>[全部 679 个征集话题 →](atlas/WANTED.md) · 每周自动更新</sub>
+<!-- atlas:wanted:end -->
 
-![代码搭建的教授团](faculty/built/sheet.jpg)
+<a id="rules"></a>
 
-同样八位导师，**用真实的 LDraw 零件在代码里搭建**，和乐高海迪同样的做法，并在海迪的摄影棚里渲染；每尊由 1,400 到 1,600 块
-板件和光面片组成。上面绘制的一套是第 1 版，这一套是第 2 版，两版都保留。
+### 规则（简版）
 
-[`faculty/built/`](faculty/built/README.zh-CN.md) 既是图库，也是工具：
+- **一张卡只考一个点。**「说出三个……」要拆成三张。
+- **提示只缩小范围。**绝不泄露答案。
+- **归到真实话题**，编号见 [`atlas/topics/`](atlas/topics/)。
+- **写上常见错误**，大多数卡都要有。
+- **用自己的话写。**英国课程，英式拼写。
+- **11 岁孩子能放心看。**不含个人信息。
 
-- **成品图**：`renders/` 里的 1200 px 头像和 `renders/cutout/` 里的透明抠图
-- **模型**：每位教授的零件清单（`model/<id>.json`）和标准 LDraw 文件（`model/<id>.ldr`，可用 Studio、LDCad、LeoCAD 打开）
-- **搭建工具**：搭建器、每位教授的规格和海迪的渲染器，一条命令：
-  `python3 faculty/built/tools/build.py all --render --cutout`（渲染需要带 `bpy` 的 Python 3.11）
-- **给智能体的说明**：保持整套一致的「锁定参数」（头部尺寸、相机、底座），新增角色、渲染新角度或表情的方法，
-  以及所有素材都要遵守的规则（标明「AI 导师」、原创面孔、对外称「积木搭建」而不是「乐高」）
-- **可直接复制的提示词**：给 Codex、Claude Code 等智能体用——安装检查、贴纸和头像、新角度、新表情、新角色、放进网页——
-  见[给 AI 智能体的提示词](faculty/built/README.zh-CN.md#给-ai-智能体的提示词)
+完整规则：[atlas/STANDARD.zh-CN.md](atlas/STANDARD.zh-CN.md)
 
-## 乐高海迪（LEGO Heddy）
+<a id="makers"></a>
 
-![乐高海迪](heddy-ip/lego/renders/hero-3q.png)
+### 制作者
 
-把海迪做成一件真的能拼出来的乐高桌面雕塑：**1,446 块真实乐高零件**，高 217 mm，约
-1.5 kg。模型由代码从 `heddy-ip` 的产品几何直接生成，保留海迪的全部身份锚点：左大右小的
-琥珀色眼睛、菱形小嘴、一撮呆毛、绿色八角星徽章。它不是长得像乐高的 CGI：9 项工程校验全部
-通过，包括无零件穿插、无悬空零件、可按步骤拼装也可拆回、重心落在双脚之内（倾斜超过 16.7°
-才会倒）、上半身可在隐藏转盘上转动 ±20°。
+<!-- atlas:makers:start -->
+还没有制作者。你的第一份内容通过审核后，名字会出现在这里。
+<!-- atlas:makers:end -->
 
-- **模型**：[`heddy-ip/lego/model/heddy.ldr`](heddy-ip/lego/model/heddy.ldr)（可用 Studio、LDCad、LeoCAD 打开），
-  零件清单 [`bom.csv`](heddy-ip/lego/model/bom.csv)，校验报告 [`validation.md`](heddy-ip/lego/model/validation.md)
-- **拼装说明书**：82 页 PDF，148 步 ——
-  [`heddy-lego-instructions.pdf`](heddy-ip/lego/instructions/heddy-lego-instructions.pdf)
-- **视频**：45 秒 4K 主片、29.7 秒 9:16 竖版、8 秒角色片头 ——
-  [`heddy-ip/lego/video/`](heddy-ip/lego/video/)
-- **设计说明**（角色分析、配色映射、工程取舍、已声明的偏差）：
-  [`heddy-ip/lego/README.zh-CN.md`](heddy-ip/lego/README.zh-CN.md)
+<p align="right"><a href="#top">↑ 回到顶部</a></p>
 
-零件几何来自 LDraw.org 零件库（CC BY 4.0），字体为 Bricolage Grotesque 与 IBM Plex Sans（OFL）。
+<a id="tutors"></a>
 
-## 联系我们
+## <img src=".github/readme/icons/heddy.svg" width="24" height="24" alt=""> 使用 AI 导师
 
-[hello@aitutors.me](mailto:hello@aitutors.me) · [aitutors.me/zh/chatgpt](https://aitutors.me/zh/chatgpt) ·
-[YouTube](https://www.youtube.com/@aitutorsme)
+> **一句话** · Mentor 每天先签到，再交给对应的教授。需要 [aitutors.me](https://aitutors.me/zh) 订阅。
 
----
+<table>
+<tr>
+<td align="center"><a href="faculty/built/README.zh-CN.md"><img src="faculty/built/renders/cutout/mentor.png" width="72" height="72" alt="Mentor"></a><br><b>Mentor</b><br><sub>状态</sub></td>
+<td align="center"><a href="faculty/built/README.zh-CN.md"><img src="faculty/built/renders/cutout/pi.png" width="72" height="72" alt="Pi"></a><br><b>Pi</b><br><sub>数学</sub></td>
+<td align="center"><a href="faculty/built/README.zh-CN.md"><img src="faculty/built/renders/cutout/quill.png" width="72" height="72" alt="Quill"></a><br><b>Quill</b><br><sub>英语</sub></td>
+<td align="center"><a href="faculty/built/README.zh-CN.md"><img src="faculty/built/renders/cutout/darwin.png" width="72" height="72" alt="Darwin"></a><br><b>Darwin</b><br><sub>生物</sub></td>
+<td align="center"><a href="faculty/built/README.zh-CN.md"><img src="faculty/built/renders/cutout/curie.png" width="72" height="72" alt="Curie"></a><br><b>Curie</b><br><sub>化学</sub></td>
+<td align="center"><a href="faculty/built/README.zh-CN.md"><img src="faculty/built/renders/cutout/newton.png" width="72" height="72" alt="Newton"></a><br><b>Newton</b><br><sub>物理</sub></td>
+<td align="center"><a href="faculty/built/README.zh-CN.md"><img src="faculty/built/renders/cutout/harari.png" width="72" height="72" alt="Harari"></a><br><b>Harari</b><br><sub>历史</sub></td>
+<td align="center"><a href="faculty/built/README.zh-CN.md"><img src="faculty/built/renders/cutout/mercator.png" width="72" height="72" alt="Mercator"></a><br><b>Mercator</b><br><sub>地理</sub></td>
+</tr>
+</table>
 
-Claude 是我们的主力平台，新功能会先上 Claude。
-但导师能做的事，两边是一样的。
+↳ [`faculty/built/`](faculty/built/README.zh-CN.md) · 半身像、模型和搭建工具
+
+| 应用 | 怎么添加 |
+|---|---|
+| **Claude** | 按 [aitutors.me/zh/install](https://aitutors.me/zh/install) 操作 |
+| **ChatGPT** | Plugins → Add plugin marketplace → 粘贴本仓库地址：`https://github.com/maggielovelace/aitutors-plugin` |
+| **Codex** | `codex plugin marketplace add https://github.com/maggielovelace/aitutors-plugin`，然后 `codex plugin add aitutors@aitutors-me` 和 `codex mcp login aitutors` |
+
+↳ [`aitutors/`](aitutors/README.zh-CN.md) · 完整安装步骤、中文介绍视频，以及装好之后有什么
+
+<p align="right"><a href="#top">↑ 回到顶部</a></p>
+
+<a id="skills"></a>
+
+## <img src=".github/readme/icons/model.svg" width="24" height="24" alt=""> 技能与品牌素材
+
+> **一句话** · 两个 AI 技能，以及可免费个人使用的品牌素材。
+
+### AI 技能
+
+| | |
+|---|---|
+| [`flashcards`](flashcards/README.zh-CN.md) | 按我们的格式做卡片和 Atlas 内容，提交 PR 前自动检查 |
+| [`heddy-ip`](heddy-ip/README.zh-CN.md) | 生成形象统一的 Heddy 猫头鹰图片、贴纸和短视频 |
+
+<a id="brand"></a>
+
+### 品牌素材
+
+<table>
+<tr>
+<td colspan="2"><a href="heddy-chrome/README.zh-CN.md"><img src="heddy-chrome/store/screenshots/zh-CN/01-desk-digest.png" width="100%" alt="Watch with Heddy 中文截图"></a><br><b>Heddy Chrome 扩展</b> · 在每个 YouTube 页面加上「和 Heddy 一起看」和「加入我的短片」<br><sub>↳ <a href="heddy-chrome/README.zh-CN.md"><code>heddy-chrome/</code></a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="faculty/built/README.zh-CN.md"><img src="faculty/built/sheet.jpg" width="100%" alt="积木教授团"></a><br><b>积木教授团</b> · 八位导师，每位 1,400–1,600 块板件，由代码搭建<br><sub>↳ <a href="faculty/built/README.zh-CN.md"><code>faculty/built/</code></a></sub></td>
+<td width="50%" valign="top"><a href="heddy-ip/README.zh-CN.md#积木-heddy"><img src="heddy-ip/lego/renders/hero-3q.png" width="100%" alt="积木 Heddy"></a><br><b>积木 Heddy</b> · 1,446 个零件，82 页拼装说明<br><sub>↳ <a href="heddy-ip/README.zh-CN.md#积木-heddy"><code>heddy-ip/</code></a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="heddy-ip/lego/README.zh-CN.md"><img src="heddy-ip/lego/renders/exploded-labelled.png" width="100%" alt="积木 Heddy 拆解图"></a><br><b>拆开看结构</b> · 真实积木结构，一块块设计<br><sub>↳ <a href="heddy-ip/lego/README.zh-CN.md"><code>heddy-ip/lego/README.zh-CN.md</code></a></sub></td>
+<td width="50%" valign="top"><a href="stickers/README.zh-CN.md"><img src="stickers-preview.png" width="100%" alt="Heddy 贴纸"></a><br><b>Heddy 贴纸</b> · 24 张蜡笔风 iMessage 贴纸<br><sub>↳ <a href="stickers/README.zh-CN.md"><code>stickers/</code></a></sub></td>
+</tr>
+</table>
+
+<details>
+<summary><b>更多 <code>heddy-ip</code> 作品</b></summary>
+<br>
+
+<a href="heddy-ip/COOKBOOK.md"><img src="heddy-ip/samples/wave-crayon.jpg" width="150" alt="蜡笔风的 Heddy 在挥手"></a>
+<a href="heddy-ip/COOKBOOK.md"><img src="heddy-ip/samples/night-observatory.jpg" width="150" alt="月下的 Heddy"></a>
+<a href="heddy-ip/README.zh-CN.md#现成的素材"><img src="heddy-ip/media/gif/heddy-hop.gif" width="150" alt="Heddy 跳跃"></a>
+<a href="heddy-ip/README.zh-CN.md#现成的素材"><img src="heddy-ip/media/gif/heddy-wizard-sparkle.gif" width="150" alt="魔法师 Heddy"></a>
+<a href="heddy-ip/README.zh-CN.md#现成的素材"><img src="heddy-ip/media/gif/heddy-night-reader.gif" width="150" alt="夜读的 Heddy"></a>
+
+↳ [`heddy-ip/COOKBOOK.md`](heddy-ip/COOKBOOK.md) · 使用教程（英文）
+
+</details>
+
+<p align="right"><a href="#top">↑ 回到顶部</a></p>
+
+<a id="licences"></a>
+
+## <img src=".github/readme/icons/cc.svg" width="24" height="24" alt=""> 许可与帮助
+
+| | |
+|---|---|
+| `atlas/` | CC BY 4.0 · 需注明制作者（[详情](atlas/LICENSE.md)，英文） |
+| `flashcards/` · `heddy-chrome/` | MIT |
+| `faculty/` · `stickers/` · `heddy-ip/` | 仅限个人使用，详见各 LICENSE.md 和根目录的 [LICENSE](LICENSE) |
+
+有问题：[hello@aitutors.me](mailto:hello@aitutors.me) · [aitutors.me](https://aitutors.me/zh) · [YouTube](https://www.youtube.com/@aitutorsme)
+
+<p align="right"><a href="#top">↑ 回到顶部</a></p>
