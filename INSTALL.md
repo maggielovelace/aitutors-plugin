@@ -1,10 +1,10 @@
 # AI Tutors — ChatGPT & Codex plugin
 
-**English** · [简体中文](README.zh-CN.md)
+**English** · [简体中文](INSTALL.zh-CN.md)
 
 Install the [aitutors.me](https://aitutors.me) tutors into **ChatGPT** or **Codex**.
 
-This folder contains only the plugin manifest. The tutors themselves run at
+The plugin manifest lives in [`aitutors/`](aitutors/). The tutors themselves run at
 `https://aitutors.me/mcp`. Nothing here needs building, and there is no code to run.
 
 ## What this is

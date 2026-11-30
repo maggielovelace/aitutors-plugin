@@ -1,10 +1,10 @@
 # AI Tutors —— ChatGPT 与 Codex plugin
 
-[English](README.md) · **简体中文**
+[English](INSTALL.md) · **简体中文**
 
 把 [aitutors.me](https://aitutors.me) 的导师装进 **ChatGPT** 或 **Codex**。
 
-这个文件夹只放 plugin 清单文件——导师本身运行在 `https://aitutors.me/mcp`。这里没有需要编译的东西，也没有要运行的代码。
+plugin 清单文件在 [`aitutors/`](aitutors/) 文件夹里——导师本身运行在 `https://aitutors.me/mcp`。这里没有需要编译的东西，也没有要运行的代码。
 
 ## 这是什么
 

@@ -140,7 +140,7 @@ No makers yet. Your name goes here when your first item is approved.
 | **ChatGPT** | Plugins → Add plugin marketplace → paste this repo's URL: `https://github.com/maggielovelace/aitutors-plugin` |
 | **Codex** | `codex plugin marketplace add https://github.com/maggielovelace/aitutors-plugin`, then `codex plugin add aitutors@aitutors-me` and `codex mcp login aitutors` |
 
-↳ [`aitutors/`](aitutors/README.md) · every install step, the intro video and what you get
+↳ [`INSTALL.md`](INSTALL.md) · every install step, the intro video and what you get
 
 <p align="right"><a href="#top">↑ Back to top</a></p>
 

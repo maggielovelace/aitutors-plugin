@@ -136,7 +136,7 @@ codex plugin add flashcards@aitutors-me
 | **ChatGPT** | Plugins → Add plugin marketplace → 粘贴本仓库地址：`https://github.com/maggielovelace/aitutors-plugin` |
 | **Codex** | `codex plugin marketplace add https://github.com/maggielovelace/aitutors-plugin`，然后 `codex plugin add aitutors@aitutors-me` 和 `codex mcp login aitutors` |
 
-↳ [`aitutors/`](aitutors/README.zh-CN.md) · 完整安装步骤、中文介绍视频，以及装好之后有什么
+↳ [`INSTALL.zh-CN.md`](INSTALL.zh-CN.md) · 完整安装步骤、中文介绍视频，以及装好之后有什么
 
 <p align="right"><a href="#top">↑ 回到顶部</a></p>
 
