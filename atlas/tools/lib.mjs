@@ -4,8 +4,31 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// ROOT is the checkout these tools run from. Topics and taken slugs are always read from here,
+// so in CI a trusted copy of main supplies both the rules and the reference data.
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const ATLAS = join(ROOT, 'atlas');
+
+// The tree being checked. Usually the same checkout; in CI it is the pull request's own
+// checkout, passed with --root, while the tools themselves come from the base branch.
+let contentRoot = process.env.ATLAS_ROOT ? resolve(process.env.ATLAS_ROOT) : ROOT;
+let baseOverride = null;
+export const contentDir = () => contentRoot;
+
+/**
+ * Read --root <dir> and --base <ref> from the command line and return the other arguments.
+ *   --root  the repo checkout to check (default: the one these tools live in)
+ *   --base  the ref to compare with (default: $BASE_REF, then origin/main, then main)
+ */
+export function configure(argv) {
+  const rest = [];
+  for (let i = 0; i < argv.length; i += 1) {
+    if (argv[i] === '--root') contentRoot = resolve(argv[++i] ?? '.');
+    else if (argv[i] === '--base') baseOverride = argv[++i] ?? null;
+    else rest.push(argv[i]);
+  }
+  return rest;
+}
 export const REPO_URL = 'https://github.com/maggielovelace/aitutors-plugin';
 
 export const SUBJECTS = ['MATH', 'ENLA', 'ENLI', 'BIOL', 'CHEM', 'PHYS', 'HIST', 'GEOG'];
@@ -15,7 +38,7 @@ export const SUBJECT_NAMES = {
 };
 
 /** Repo-relative path with forward slashes, whatever the OS. */
-export const rel = (p) => relative(ROOT, resolve(p)).split(sep).join('/');
+export const rel = (p) => relative(contentRoot, resolve(p)).split(sep).join('/');
 
 export function readJson(path) {
   return JSON.parse(readFileSync(path, 'utf8'));
@@ -40,11 +63,12 @@ export function takenSlugs() {
 }
 
 function git(args) {
-  return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  return execFileSync('git', args, { cwd: contentRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
 }
 
 /** The ref a pull request is compared with. BASE_REF overrides it. */
 export function baseRef() {
+  if (baseOverride) return baseOverride;
   if (process.env.BASE_REF) return process.env.BASE_REF;
   for (const ref of ['origin/main', 'main']) {
     try { git(['rev-parse', '--verify', '--quiet', ref]); return ref; } catch { /* try the next */ }

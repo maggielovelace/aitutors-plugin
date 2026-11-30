@@ -1,12 +1,23 @@
-# Checks every pull request that touches atlas/.
+# Checks every pull request that touches atlas/ or .github/.
 #
 # Runs on `pull_request`, never `pull_request_target`: a fork's code runs with a
 # read-only token and no secrets. Nothing is installed; the tools are plain Node.
+#
+# The tools never come from the pull request. The base branch is checked out into
+# trusted/ and the pull request into pr/; the tools in trusted/ check the files in
+# pr/. So a contributor cannot edit atlas-check to pass their own item, and the
+# scope check fails any fork change to atlas/tools/ or .github/.
+#
+# Limit: GitHub takes this workflow file itself from the pull request, so a fork
+# that edits it can change what runs here. Such a change is visible in the diff,
+# routed to the owner by CODEOWNERS, and the private import re-runs the product's
+# checks on every item. Keep "Require approval for all external contributors"
+# on in Settings → Actions so a fork's workflow only runs after the owner looks.
 name: Atlas check
 
 on:
   pull_request:
-    paths: ["atlas/**"]
+    paths: ["atlas/**", ".github/**"]
 
 permissions:
   contents: read
@@ -21,12 +32,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      BASE_REF: origin/${{ github.base_ref }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out the base branch (trusted tools and topics)
+        uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
+          persist-credentials: false
+
+      - name: Check out the pull request (content only)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
           fetch-depth: 0
           persist-credentials: false
+
+      - name: Make sure the base commit is in pr/
+        run: git -C pr cat-file -e "$BASE_SHA^{commit}" 2>/dev/null || git -C pr fetch --no-tags --quiet origin "$BASE_SHA"
 
       - uses: actions/setup-node@v4
         with:
@@ -37,15 +62,15 @@ jobs:
       - name: Scope
         env:
           ALLOW_ALL: ${{ github.event.pull_request.head.repo.fork && '0' || '1' }}
-        run: node atlas/tools/scope-check.mjs
+        run: node trusted/atlas/tools/scope-check.mjs --root pr --base "$BASE_SHA"
 
       - name: Check changed decks and clips
-        run: node atlas/tools/atlas-check.mjs --changed
+        run: node trusted/atlas/tools/atlas-check.mjs --root pr --base "$BASE_SHA" --changed
 
       - name: Decide labels
         id: label
         if: always()
-        run: node atlas/tools/label.mjs
+        run: node trusted/atlas/tools/label.mjs --root pr --base "$BASE_SHA"
 
       # A fork's token is read-only under pull_request, so labels apply only to
       # branches in this repo. The decision is in the job summary either way.

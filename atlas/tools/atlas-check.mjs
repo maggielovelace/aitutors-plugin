@@ -5,6 +5,8 @@
 //   node atlas/tools/atlas-check.mjs --changed           files that differ from origin/main
 //   node atlas/tools/atlas-check.mjs --all               every deck and clip in atlas/
 //
+//   --root <repo> --base <ref>                           check another checkout (CI: the PR) against a ref
+//
 // ✓ passed · ! warning (does not fail) · ✗ error (must be fixed). Exit code 1 on any error.
 // Zero dependencies, so CI never installs packages for a stranger's pull request.
 // The aitutors.me import runs the product's own checks again after merge.
@@ -12,7 +14,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  ATLAS, ROOT, SUBJECTS, baseVersion, changedFiles, isContentPath, jsonFiles, rel, takenSlugs, topics,
+  SUBJECTS, baseVersion, changedFiles, configure, contentDir, isContentPath, jsonFiles, rel, takenSlugs, topics,
 } from './lib.mjs';
 
 // ── Rules shared with the product (lib/learner/flashcards.ts) ─────────────────
@@ -334,11 +336,11 @@ function checkClip(clip, path, r, ctx) {
 function indexTree() {
   const slugPaths = new Map();
   const clipPaths = new Map();
-  for (const p of jsonFiles(join(ATLAS, 'decks'))) {
+  for (const p of jsonFiles(join(contentDir(), 'atlas', 'decks'))) {
     const k = basename(p, '.json');
     slugPaths.set(k, [...(slugPaths.get(k) ?? []), rel(p)]);
   }
-  for (const p of jsonFiles(join(ATLAS, 'clips'))) {
+  for (const p of jsonFiles(join(contentDir(), 'atlas', 'clips'))) {
     const k = basename(p, '.json');
     clipPaths.set(k, [...(clipPaths.get(k) ?? []), rel(p)]);
   }
@@ -376,14 +378,18 @@ export function checkFile(path, tree = indexTree()) {
 /** Resolve the command line into a list of files to check. */
 export function targets(argv) {
   if (argv.includes('--all')) {
-    return [...jsonFiles(join(ATLAS, 'decks')), ...jsonFiles(join(ATLAS, 'clips'))];
+    return [...jsonFiles(join(contentDir(), 'atlas', 'decks')), ...jsonFiles(join(contentDir(), 'atlas', 'clips'))];
   }
   if (argv.includes('--changed')) {
     return changedFiles()
       .filter((f) => f.status !== 'D' && isContentPath(f.path))
-      .map((f) => join(ROOT, f.path));
+      .map((f) => join(contentDir(), f.path));
   }
-  return argv.filter((a) => !a.startsWith('--')).map((a) => resolve(a));
+  // A path is taken from the current folder first, then from --root.
+  return argv.filter((a) => !a.startsWith('--')).map((a) => {
+    const here = resolve(a);
+    return existsSync(here) ? here : resolve(contentDir(), a);
+  });
 }
 
 const useColour = process.stdout.isTTY && !process.env.NO_COLOR;
@@ -411,9 +417,9 @@ export function print(reports) {
 }
 
 function main() {
-  const argv = process.argv.slice(2);
+  const argv = configure(process.argv.slice(2));
   if (argv.includes('--help') || argv.includes('-h') || argv.length === 0) {
-    console.log('Usage: node atlas/tools/atlas-check.mjs <file…> | --changed | --all');
+    console.log('Usage: node atlas/tools/atlas-check.mjs [--root <repo>] [--base <ref>] <file…> | --changed | --all');
     process.exit(argv.length === 0 ? 1 : 0);
   }
   let files;

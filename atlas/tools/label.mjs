@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // label — decide the labels for an Atlas pull request.
 //
-//   node atlas/tools/label.mjs
+//   node atlas/tools/label.mjs [--root <repo>] [--base <ref>]
 //
 // Prints one label per line and, in GitHub Actions, writes `labels=a,b,c` to
 // $GITHUB_OUTPUT and a short table to $GITHUB_STEP_SUMMARY. It never fails the
@@ -11,8 +11,9 @@
 import { appendFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkFile } from './atlas-check.mjs';
-import { ROOT, changedFiles, isContentPath } from './lib.mjs';
+import { changedFiles, configure, contentDir, isContentPath } from './lib.mjs';
 
+configure(process.argv.slice(2));
 let files = [];
 try {
   files = changedFiles().filter((f) => isContentPath(f.path) && f.status !== 'D');
@@ -24,7 +25,7 @@ const labels = new Set(files.length ? ['atlas'] : []);
 const rows = [];
 let errors = 0;
 for (const f of files) {
-  const r = checkFile(join(ROOT, f.path));
+  const r = checkFile(join(contentDir(), f.path));
   errors += r.errors.length;
   if (f.path.startsWith('atlas/decks/')) labels.add('deck');
   if (f.path.startsWith('atlas/clips/')) labels.add('clip');
