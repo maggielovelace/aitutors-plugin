@@ -2,8 +2,7 @@
 
 [English](STANDARD.md) · **简体中文**
 
-这份标准说明一套好的 Atlas 卡组、一条好的 Atlas 短片应该是什么样子。每条规则都配有反例和正例。
-标 ⚙ 的规则由 `node atlas/tools/atlas-check.mjs` 自动检查，其余由审核人逐张读卡、逐段看片来把关。
+这份标准说明一套好的 Atlas 卡组、一条好的 Atlas 短片应该是什么样子。每条规则都配有反例和正例。标 ⚙ 的规则由 `node atlas/tools/atlas-check.mjs` 自动检查，其余由审核人逐张读卡、逐段看片来把关。
 
 本标准只描述**内容本身**，不涉及怎么用它来教。人和 AI 助手都按同一套标准来做。
 
@@ -15,15 +14,11 @@
 
 ## 谁可以参与
 
-**仅限成年人。**老师、家教、家长，以及任何对某个科目很熟的人。孩子在自己的 aitutors.me 账号里做卡片，
-别人看不到，也完全不需要用 GitHub。
+**仅限成年人。**老师、家教、家长，以及任何对某个科目很熟的人。孩子在自己的 aitutors.me 账号里做卡片，别人看不到，也完全不需要用 GitHub。
 
 ## 卡组
 
-一套卡组就是一个 JSON 文件，包含 8–20 张闪卡，对应英国课程里的一条知识线：
-`atlas/decks/<科目>/<slug>.json`。可以从 [`examples/deck.example.json`](examples/deck.example.json) 改起，
-也可以运行 `node atlas/tools/new.mjs deck <话题编号>` 生成骨架。完整格式见
-[`schema/deck.schema.json`](schema/deck.schema.json)。
+一套卡组就是一个 JSON 文件，包含 8–20 张闪卡，对应英国课程里的一条知识线：`atlas/decks/<科目>/<slug>.json`。可以从 [`examples/deck.example.json`](examples/deck.example.json) 改起，也可以运行 `node atlas/tools/new.mjs deck <话题编号>` 生成骨架。完整格式见 [`schema/deck.schema.json`](schema/deck.schema.json)。
 
 | 字段 | |
 |---|---|
@@ -38,8 +33,7 @@
 | `sources` | 可选：你核对过的 BBC Bitesize 或 Oak National Academy 网页（https 链接）⚙ |
 | `cards` | 8–20 张卡 ⚙ |
 
-每张卡都有 `front`（正面）、`back`（答案）、`hint`（提示）、`extra`（补充说明）和 `taxonomyNode`（话题编号），
-大多数卡还要有 `misconception`（常见错误）。`cardType` 可选，默认是 `basic`。
+每张卡都有 `front`（正面）、`back`（答案）、`hint`（提示）、`extra`（补充说明）和 `taxonomyNode`（话题编号），大多数卡还要有 `misconception`（常见错误）。`cardType` 可选，默认是 `basic`。
 
 卡片内容用英文写——Atlas 的英文页面只显示英文。
 
@@ -51,8 +45,7 @@
 >
 > ✓ **正例：**"What gas do plants take in for photosynthesis?"
 
-检查脚本会拒绝 "Name the four…"、"List the…"、"Give the reactants and the products" 这类正面。
-如果答案非得用 "and" 才完整，那就是两张卡。
+检查脚本会拒绝 "Name the four…"、"List the…"、"Give the reactants and the products" 这类正面。如果答案非得用 "and" 才完整，那就是两张卡。
 
 ### 2. 提示只缩小范围 ⚙
 
@@ -64,8 +57,7 @@
 
 ### 3. 每张卡都归到真实话题 ⚙
 
-`taxonomyNode` 填 [`topics/ks3.json`](topics/ks3.json) 或 [`topics/gcse.json`](topics/gcse.json)
-里的话题编号。话题必须属于卡组的科目和知识线。KS3 卡组用 7–9 年级的话题，GCSE 卡组用 10–11 年级的话题。
+`taxonomyNode` 填 [`topics/ks3.json`](topics/ks3.json) 或 [`topics/gcse.json`](topics/gcse.json) 里的话题编号。话题必须属于卡组的科目和知识线。KS3 卡组用 7–9 年级的话题，GCSE 卡组用 10–11 年级的话题。
 
 > ✗ **反例：**`"taxonomyNode": "photosynthesis"`
 >
@@ -83,8 +75,7 @@
 
 ### 5. 每张卡都要讲「为什么」 ⚙
 
-`extra` 是答完之后看的内容：补一个原因，或者连到下一个知识点。不要重复答案。
-最多 700 个字符；其他字段最多 500 个字符。
+`extra` 是答完之后看的内容：补一个原因，或者连到下一个知识点。不要重复答案。最多 700 个字符；其他字段最多 500 个字符。
 
 > ✗ **反例：**答案 "Chlorophyll"，补充 "The answer is chlorophyll."
 >
@@ -108,8 +99,7 @@
 
 ### 7. 用自己的话写
 
-每张卡都自己写。不要照抄课本、复习网站、试卷或评分标准。
-可以拿 BBC Bitesize 或 Oak National Academy 核对事实，并把这些网页列在 `sources` 里。
+每张卡都自己写。不要照抄课本、复习网站、试卷或评分标准。可以拿 BBC Bitesize 或 Oak National Academy 核对事实，并把这些网页列在 `sources` 里。
 
 > ✗ **反例：**从往年试卷里粘贴过来的题目，连分值都带着。
 >
@@ -117,8 +107,7 @@
 
 ### 8. 内容正确，并且符合英国课程
 
-事实要符合英国课程：KS3 阶段的国家课程，以及主流的 GCSE 考纲。用英式拼写（colour、centre、litre）。
-检查脚本会提示常见的美式拼写；这只是警告，不会挡住 Pull Request。
+事实要符合英国课程：KS3 阶段的国家课程，以及主流的 GCSE 考纲。用英式拼写（colour、centre、litre）。检查脚本会提示常见的美式拼写；这只是警告，不会挡住 Pull Request。
 
 > ✗ **反例：**"What color does iodine turn with starch?"
 >
@@ -141,18 +130,13 @@
 
 ## 短片
 
-一个短片文件指向一个 YouTube 视频，并把它切成若干带时间的片段。每段对应一个话题，写三条要点：
-`atlas/clips/<科目>/<youtubeId>.json`。可以从 [`examples/clip.example.json`](examples/clip.example.json) 改起，
-也可以运行 `node atlas/tools/new.mjs clip <youtubeId> --topic <话题编号>`。完整格式见
-[`schema/clip.schema.json`](schema/clip.schema.json)。
+一个短片文件指向一个 YouTube 视频，并把它切成若干带时间的片段。每段对应一个话题，写三条要点：`atlas/clips/<科目>/<youtubeId>.json`。可以从 [`examples/clip.example.json`](examples/clip.example.json) 改起，也可以运行 `node atlas/tools/new.mjs clip <youtubeId> --topic <话题编号>`。完整格式见 [`schema/clip.schema.json`](schema/clip.schema.json)。
 
 你不需要做「短片集」，Atlas 会按话题自动把片段分组。
 
 ### 1. 一个视频，一个文件 ⚙
 
-文件名就是视频链接里那 11 个字符的编号（`watch?v=hkBrw2fG75U` → `hkBrw2fG75U.json`）。
-`title`、`channel`、`channelUrl`、`durationSec` 照 YouTube 上的原样填写。
-如果这个视频已经在 `atlas/clips/` 里了，就在原文件上修改，不要再建一个。
+文件名就是视频链接里那 11 个字符的编号（`watch?v=hkBrw2fG75U` → `hkBrw2fG75U.json`）。`title`、`channel`、`channelUrl`、`durationSec` 照 YouTube 上的原样填写。如果这个视频已经在 `atlas/clips/` 里了，就在原文件上修改，不要再建一个。
 
 > ✗ **反例：**`atlas/clips/chem/states-of-matter.json`
 >
@@ -176,8 +160,7 @@
 
 ### 4. 正好三条要点 ⚙
 
-三句简短的话，用你自己的话写：学生看完这一段应该记住什么。不是逐字稿，也不是整个视频的摘要。
-要点用英文写。
+三句简短的话，用你自己的话写：学生看完这一段应该记住什么。不是逐字稿，也不是整个视频的摘要。要点用英文写。
 
 > ✗ **反例：**"In this video we learn about states of matter."
 >
@@ -185,8 +168,7 @@
 
 ### 5. 适合课堂的视频
 
-内容符合英国课程，声音清楚，不是披着内容外衣的广告，11 岁孩子看也安全。优先选专门做教学的频道。
-每一段上线前都会有人看完。
+内容符合英国课程，声音清楚，不是披着内容外衣的广告，11 岁孩子看也安全。优先选专门做教学的频道。每一段上线前都会有人看完。
 
 > ✗ **反例：**一条只有几秒钟讲科学的反应类视频。
 >
@@ -194,19 +176,16 @@
 
 ### 6. 视频始终归原作者所有
 
-短片文件里只有一个链接和你写的片段说明。绝不下载、重新上传或转存视频。
-频道保留对视频的全部权利；Atlas 从 YouTube 播放视频，并注明频道。
+短片文件里只有一个链接和你写的片段说明。绝不下载、重新上传或转存视频。频道保留对视频的全部权利；Atlas 从 YouTube 播放视频，并注明频道。
 
 ## 提交 Pull Request 之后
 
 1. **机器人先检查。**每个 Pull Request 都会跑 atlas-check，并列出需要修改的地方。
 2. **再由人审读。**五个上学日内，审核人会逐张读卡、逐段看片。可能会在 Pull Request 里请你修改。
-3. **带着你的名字上线。**合并后的内容每周导入一次 aitutors.me。卡组会分配编号，
-   你的 GitHub 用户名会出现在内容页上，也会出现在 README 的「制作者」名单里。
+3. **带着你的名字上线。**合并后的内容每周导入一次 aitutors.me。卡组会分配编号，你的 GitHub 用户名会出现在内容页上，也会出现在 README 的「制作者」名单里。
 
 发现已经上线的 Atlas 卡片有错？请用 [修改一张卡](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=fix.yml) 表单告诉我们。
 
 ## 许可
 
-你在 `atlas/` 下添加的所有内容都按 [CC BY 4.0](LICENSE.md) 发布。任何人都可以再利用（包括商业用途），
-只要注明制作者。短片文件本身由我们授权，但它指向的视频仍归原作者所有。
+你在 `atlas/` 下添加的所有内容都按 [CC BY 4.0](LICENSE.md) 发布。任何人都可以再利用（包括商业用途），只要注明制作者。短片文件本身由我们授权，但它指向的视频仍归原作者所有。

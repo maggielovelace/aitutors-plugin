@@ -2,8 +2,7 @@
 
 [English](README.md) · **简体中文**
 
-Atlas 是 [aitutors.me/atlas](https://aitutors.me/atlas) 上的免费学习库，有闪卡卡组和视频短片。
-任何人都可以通过这个文件夹往里添加内容：你的 AI 助手做文件，机器人检查，再由人审读，然后带着你的名字上线。
+Atlas 是 [aitutors.me/atlas](https://aitutors.me/atlas) 上的免费学习库，有闪卡卡组和视频短片。任何人都可以通过这个文件夹往里添加内容：你的 AI 助手做文件，机器人检查，再由人审读，然后带着你的名字上线。
 
 - **怎么开始：**[CONTRIBUTING.zh-CN.md](../CONTRIBUTING.zh-CN.md)
 - **制作标准：**[STANDARD.zh-CN.md](STANDARD.zh-CN.md)
@@ -47,5 +46,4 @@ node atlas/tools/new.mjs clip hkBrw2fG75U --topic c1             # 新建短片
 
 ## 内容会去哪里
 
-每周一次，已合并的内容会导入 aitutors.me。卡组会分配编号，并写回这里的文件；短片会进入短片目录，按话题分组。
-你的 GitHub 用户名会出现在内容页和「制作者」名单里。
+每周一次，已合并的内容会导入 aitutors.me。卡组会分配编号，并写回这里的文件；短片会进入短片目录，按话题分组。你的 GitHub 用户名会出现在内容页和「制作者」名单里。
