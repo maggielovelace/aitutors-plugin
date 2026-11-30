@@ -49,6 +49,7 @@ asked to "tutor" rather than "make cards", say so and stop.
 | The six card kinds, the note→card fan-out rules, the exact JSON shape | `references/card-format.md` |
 | Why a card was (or would be) rejected, and how to avoid it | `references/qa-checklist.md` |
 | What happens after you hand over the JSON | `references/import-flow.md` |
+| A deck for the public aitutors.me Atlas (a pull request, not an import) | the `atlas` skill instead |
 
 ## The five things that matter most
 

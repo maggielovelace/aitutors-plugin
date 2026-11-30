@@ -1,0 +1,111 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "kind": "deck",
+  "slug": "biol-y8-photosynthesis-rate-starch-test",
+  "subjectCode": "BIOL",
+  "strandKey": "cells-organisation",
+  "title": "Photosynthesis rate and the starch test, Year 8",
+  "yearBand": "8",
+  "madeBy": [
+    "maggielovelace"
+  ],
+  "cards": [
+    {
+      "front": "As light intensity rises, what happens to the rate of photosynthesis until another factor limits it?",
+      "back": "It increases.",
+      "hint": "More energy arriving means more food made.",
+      "extra": "On a graph of rate against light intensity, the line rises and then flattens.",
+      "misconception": "The rate does not keep rising for ever. It levels off when something else runs short.",
+      "taxonomyNode": "b15"
+    },
+    {
+      "front": "On a graph of rate against carbon dioxide concentration, what does the flat part of the line show?",
+      "back": "Another factor, such as light or temperature, is now limiting the rate.",
+      "hint": "Adding more of the gas has stopped helping.",
+      "extra": "To raise the rate again, increase whichever factor is now in shortest supply.",
+      "misconception": "A flat line does not mean photosynthesis has stopped. It is still going on at a steady rate.",
+      "taxonomyNode": "b15"
+    },
+    {
+      "front": "Why does moving a lamp closer to some pondweed increase the bubbles it gives off?",
+      "back": "More light reaches the plant, so it photosynthesises faster and releases more oxygen.",
+      "hint": "Think about what the lamp supplies to the leaves.",
+      "extra": "Counting bubbles per minute is a simple way to compare rates of photosynthesis.",
+      "misconception": "The bubbles are oxygen, not carbon dioxide.",
+      "taxonomyNode": "b15"
+    },
+    {
+      "front": "Light intensity, carbon dioxide concentration and {{temperature}} can each limit the rate of photosynthesis.",
+      "back": "temperature",
+      "hint": "Warmth speeds up the enzymes.",
+      "extra": "Whichever of the three is in shortest supply sets the rate.",
+      "misconception": "Oxygen is not one of them: photosynthesis makes it, it does not use it.",
+      "taxonomyNode": "b15",
+      "cardType": "cloze"
+    },
+    {
+      "front": "What is a limiting factor in photosynthesis?",
+      "back": "The factor in shortest supply, which stops the rate going any higher.",
+      "hint": "Think of the slowest walker setting the pace for a group.",
+      "extra": "Light intensity, carbon dioxide concentration and temperature can each be the limiting factor.",
+      "misconception": "Adding more of something that is not limiting does not speed photosynthesis up.",
+      "taxonomyNode": "b15"
+    },
+    {
+      "front": "On a bright but frosty winter day, what most likely limits photosynthesis?",
+      "back": "Temperature",
+      "hint": "Think about how cold it is outside.",
+      "extra": "Photosynthesis is controlled by enzymes, and enzymes work slowly in the cold.",
+      "misconception": "Bright light alone does not give a fast rate if the plant is cold.",
+      "taxonomyNode": "b15"
+    },
+    {
+      "front": "Why does the rate of photosynthesis fall at very high temperatures?",
+      "back": "Its enzymes are damaged (denatured) by the heat.",
+      "hint": "These proteins change shape when they get too hot.",
+      "extra": "For most plants the rate falls quickly above about 40 °C.",
+      "misconception": "Enzymes are not killed, because they were never alive. They change shape and stop working.",
+      "taxonomyNode": "b15"
+    },
+    {
+      "front": "In a greenhouse, which gas can a grower add to speed up photosynthesis?",
+      "back": "Carbon dioxide",
+      "hint": "Paraffin heaters give this gas off as they burn.",
+      "extra": "Growers weigh the cost of extra gas, heat and light against the value of a bigger crop.",
+      "misconception": "Adding more of this gas only helps while it is the limiting factor.",
+      "taxonomyNode": "b15"
+    },
+    {
+      "front": "Which solution turns blue-black when starch is present?",
+      "back": "Iodine solution",
+      "hint": "It is orange-brown before the test.",
+      "extra": "Leaves store the glucose they make as starch, so finding starch shows photosynthesis happened.",
+      "misconception": "This test shows starch, not glucose.",
+      "taxonomyNode": "b31"
+    },
+    {
+      "front": "Why is a leaf boiled in ethanol before the starch test?",
+      "back": "To remove the chlorophyll, so the colour change is easy to see.",
+      "hint": "The green would hide the result.",
+      "extra": "Ethanol catches fire easily, so it is heated in a water bath, never over a flame.",
+      "misconception": "Ethanol does not test for starch. It only takes the green out of the leaf.",
+      "taxonomyNode": "b31"
+    },
+    {
+      "front": "Before a starch test, why is the plant kept in the dark for two days?",
+      "back": "To use up its starch, so any starch found later was made during the experiment.",
+      "hint": "You want to begin with an empty store.",
+      "extra": "This is called destarching. It makes the starch test a fair test.",
+      "misconception": "Keeping the plant in the dark for a short time does not harm it. It simply uses up its stored food.",
+      "taxonomyNode": "b31"
+    },
+    {
+      "front": "Part of a leaf is covered with foil, then tested with iodine. What colour does the covered part stay?",
+      "back": "Orange-brown",
+      "hint": "No light reached it, so no food was made there.",
+      "extra": "This shows that light is needed for photosynthesis.",
+      "misconception": "The covered part does not turn blue-black, because without light it made no starch.",
+      "taxonomyNode": "b31"
+    }
+  ]
+}

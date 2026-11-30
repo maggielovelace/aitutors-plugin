@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/clip.schema.json",
+  "kind": "clip",
+  "youtubeId": "hkBrw2fG75U",
+  "title": "GCSE Chemistry - States of Matter & Changing State",
+  "channel": "Cognito",
+  "channelUrl": "https://www.youtube.com/@Cognitoedu",
+  "durationSec": 262,
+  "uploadDate": "2019-02-27",
+  "subjectCode": "CHEM",
+  "madeBy": ["maggielovelace"],
+  "chapters": [
+    {
+      "topicId": "c1",
+      "startSec": 0,
+      "endSec": 262,
+      "keyPoints": [
+        "In a solid the particles are packed tightly and only vibrate; in a gas they are far apart and move fast.",
+        "Melting and boiling take in energy to overcome the forces between particles.",
+        "The particles do not change when a substance changes state; only their arrangement and movement change."
+      ]
+    }
+  ]
+}

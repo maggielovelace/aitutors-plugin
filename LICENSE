@@ -26,6 +26,12 @@ the fonts in "heddy-ip/lego/tools/fonts/" (SIL Open Font License, see the
 OFL files there). LEGO is a trademark of the LEGO Group, which does not
 sponsor, authorise or endorse this project.
 
+The "atlas" directory is different: it holds the open Atlas (community
+flashcard decks and clip files, with their Standard, schemas, topic lists and
+tools) and is licensed under the Creative Commons Attribution 4.0
+International licence (CC BY 4.0). See atlas/LICENSE.md. A clip file is
+covered; the video it points to stays its owner's.
+
 The "flashcards" skill directory is different: it is a format/QA
 specification, not brand IP, and is licensed under the MIT License. You may
 copy, modify, and redistribute the contents of "flashcards/" for any

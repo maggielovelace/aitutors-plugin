@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Help with the tutors or your account
+    url: https://aitutors.me
+    about: For anything about your subscription or the tutors, email hello@aitutors.me.
+  - name: How to add to the Atlas
+    url: https://github.com/maggielovelace/aitutors-plugin/blob/main/CONTRIBUTING.md
+    about: Make a deck or clips with your own AI agent, step by step.
