@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/maggielovelace/aitutors-plugin/blob/main/atlas/schema/deck.schema.json",
+  "title": "Atlas deck",
+  "description": "One community flashcard deck for the aitutors.me Atlas. The shape only; atlas/tools/atlas-check.mjs also checks the rules in atlas/STANDARD.md (one fact per card, no hint leak, real topics, common mistakes).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "slug", "subjectCode", "strandKey", "title", "madeBy", "cards"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "kind": { "const": "deck" },
+    "slug": {
+      "description": "Kebab-case id, also the file name. Must not be an official Atlas slug (atlas/topics/taken-slugs.json).",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "minLength": 3,
+      "maxLength": 80
+    },
+    "subjectCode": {
+      "type": "string",
+      "enum": ["MATH", "ENLA", "ENLI", "BIOL", "CHEM", "PHYS", "HIST", "GEOG"]
+    },
+    "strandKey": {
+      "description": "The strand of the cards' topics, as written in atlas/topics/*.json.",
+      "type": "string",
+      "minLength": 1
+    },
+    "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "yearBand": {
+      "description": "Optional. If set, every card's topic must be in this year. Key Stage 3: 7, 8 or 9. GCSE (with stage): 10 or 11.",
+      "type": "string",
+      "enum": ["7", "8", "9", "10", "11"]
+    },
+    "stage": {
+      "description": "Only for GCSE decks. Leave it out for Key Stage 3.",
+      "const": "GCSE"
+    },
+    "madeBy": {
+      "description": "GitHub handles of the makers, without @.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$" }
+    },
+    "sources": {
+      "description": "Optional https links to BBC Bitesize or Oak National Academy pages you checked the facts against.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^https://([a-z0-9-]+\\.)*(bbc\\.co\\.uk/bitesize|thenational\\.academy)(/|$)"
+      }
+    },
+    "cards": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 20,
+      "items": { "$ref": "#/$defs/card" }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "required": ["stage"] },
+      "then": { "properties": { "yearBand": { "enum": ["10", "11"] } } },
+      "else": { "properties": { "yearBand": { "enum": ["7", "8", "9"] } } }
+    }
+  ],
+  "$defs": {
+    "text": { "type": "string", "minLength": 1, "maxLength": 500, "pattern": "\\S" },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["front", "back", "hint", "extra", "taxonomyNode"],
+      "properties": {
+        "front": { "$ref": "#/$defs/text", "description": "One question that tests one fact. A cloze front marks its gaps with {{double braces}}." },
+        "back": { "$ref": "#/$defs/text", "description": "The answer." },
+        "hint": { "$ref": "#/$defs/text", "description": "Narrows the search. Shares no word of 4+ letters with the back." },
+        "extra": { "type": "string", "minLength": 1, "maxLength": 700, "pattern": "\\S", "description": "The why, read after answering." },
+        "misconception": { "$ref": "#/$defs/text", "description": "A common mistake. At least two in three cards need one." },
+        "taxonomyNode": { "type": "string", "minLength": 1, "description": "A topic id from atlas/topics/*.json." },
+        "cardType": {
+          "type": "string",
+          "enum": ["basic", "basic_reversed", "type_in", "cloze", "cloze_multi"],
+          "default": "basic"
+        },
+        "tier": { "type": "string", "enum": ["both", "higher"], "description": "GCSE decks only." },
+        "serial": { "type": "string", "description": "Never written by a contributor. Added after merge." }
+      }
+    }
+  }
+}
