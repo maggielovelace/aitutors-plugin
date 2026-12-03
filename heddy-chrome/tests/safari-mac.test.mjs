@@ -38,13 +38,13 @@ test('packaging copies safari-mac/AppDelegate.swift over the converter\'s Mac Ap
   assert.ok(at(/node scripts\/safari-mac-app\.mjs/) < at(/node scripts\/safari-signing\.mjs/));
 });
 
-test('the Mac app and its extension become 1.1.4; iOS keeps its own version', async () => {
+test('the Mac app and its extension become 1.1.5; iOS keeps its own version', async () => {
   const { macAppProject, MAC_APP_VERSION } = await import('../scripts/safari-mac-app.mjs');
-  assert.equal(MAC_APP_VERSION, '1.1.4');
+  assert.equal(MAC_APP_VERSION, '1.1.5');
   const out = blocks(macAppProject(project()));
   for (const b of out) {
     const sdk = b.match(/SDKROOT = (\w+);/)[1];
-    assert.match(b, new RegExp(`MARKETING_VERSION = ${sdk === 'macosx' ? '1\\.1\\.4' : '1\\.0'};`), `${sdk} version`);
+    assert.match(b, new RegExp(`MARKETING_VERSION = ${sdk === 'macosx' ? '1\\.1\\.5' : '1\\.0'};`), `${sdk} version`);
   }
 });
 
@@ -454,4 +454,56 @@ test('panel (owner, 2026-11-25): a checked-in day is a ✓, TODAY opens the cale
   assert.match(s, /RoundButton\(label: w\.openCalendar, action: \{ actions\.open\(store\.fullWeekLink\(store\.panel\?\.day\)\) \}\)/);
   assert.match(s, /URLQueryItem\(name: "view", value: "week"\), URLQueryItem\(name: "full", value: "1"\), URLQueryItem\(name: "date", value: day\)/);
   assert.match(s, /Text\(time\)[^\n]*\.lineLimit\(1\)\.fixedSize\(\)\.frame\(minWidth: 40/, '"3:30pm–5:00pm" is never cut to "3:3…"');
+});
+
+// PRD-v0.169.0 slices 4–5 (owner 2026-12-02, R16): the Dock window IS the /study ring hero, at 540. Every word is the
+// feed's `ring`; the drawing follows the web's (aitutors QuestHome.tsx ringTile, components/progress/ring-svg.tsx).
+test('ring hero (R16): drawn from the feed\'s `ring` when present, the legacy hero otherwise', () => {
+  const s = swift();
+  assert.match(s, /let ring: Lenient<RingHero>\?/, 'the ring is optional and lenient: an older or newer feed never fails the decode');
+  assert.match(s, /init\(from decoder: Decoder\) throws \{ value = try\? T\(from: decoder\) \}/);
+  assert.match(s, /if let r = h\.ring\?\.value \{ ringHero\(r\) \} else \{ hero\(h\) \}/);
+});
+
+test('ring hero (R2, R10, R11): rings with eyes, "Progress Rings ›" under them as one link, legend, no Mentor button', () => {
+  const s = swift();
+  const v = s.slice(s.indexOf('private func ringHero('), s.indexOf('// ── the hero (a feed before'));
+  assert.match(v, /ProgressRings\(rings: \["get", "keep", "redo"\]\.map/, 'outer Get it, middle Keep it, inner Redo it');
+  assert.match(v, /eyes: true\)/);
+  assert.match(v, /actions\.open\(h\.progress\.href\)/);
+  assert.match(v, /Text\(h\.progress\.label\)/);
+  assert.match(v, /accessibilityLabel\(h\.progress\.aria\)/);
+  assert.match(v, /legend\(rings, week: h\.week\)/);
+  assert.doesNotMatch(v, /h\.mentor|hoverID: "mentor"|mentorAsk/, 'R11: no Mentor button in the ring hero');
+  assert.doesNotMatch(v, /"(Get it|Keep it|Redo it|Progress Rings|This week|Quest|Prize|弄懂|记牢|做对)/, 'no hero word is typed in the app');
+});
+
+test('ring hero (R3, R6, R7, R9): one tile per ring in order, its own ring in the corner, an aligned foot, the Prize line', () => {
+  const s = swift();
+  const tile = s.slice(s.indexOf('struct RingTile: View'), s.indexOf('struct DockView: View'));
+  assert.match(tile, /ProgressRings\(rings: \[\(tile\.ring, tile\.ringProgress\)\]\)/, 'the tile wears its week\'s ring');
+  assert.match(tile, /done \? "✓" : \(tile\.ringCount \?\? ""\)/, '✓ once tonight\'s part is done; no number when unread');
+  assert.match(tile, /TutorCrest\(tutorId: \$0\)/, 'real crests');
+  assert.match(tile, /\.frame\(height: 34, alignment: \.leading\)/, 'the icon row is one height on every tile');
+  assert.match(tile, /if tile\.canGo, let v = tile\.verb \{ button\(v\) \}/);
+  assert.match(s, /var canGo: Bool \{ href != nil && verb != nil && tone != "done" \}/, 'the web\'s canGo');
+  assert.match(tile, /NightButton\(shape: RoundedRectangle\(cornerRadius: 16\)/);
+  const v = s.slice(s.indexOf('private func ringHero('), s.indexOf('// ── the hero (a feed before'));
+  assert.match(v, /RingTile\(tile: t, lang: store\.lang, open: actions\.open\)/);
+  assert.match(v, /Text\(h\.prize\.text\)/);
+  assert.match(v, /model\.moreOpen \{ ringMoreList\(more\) \}/, 'R8: more opens in the window, grouped by ring');
+});
+
+test('ring hero: the rings are the Progress page\'s geometry (start at 12 o\'clock, deep → bright, tip, laps)', () => {
+  const s = swift();
+  const r = s.slice(s.indexOf('struct ProgressRings: View'), s.indexOf('struct RingTile: View'));
+  assert.match(r, /let w = S \* 0\.105/);
+  assert.match(r, /let gap = S \* 0\.014/);
+  assert.match(r, /CGPoint\(x: c \+ r \* sin\(a\), y: c - r \* cos\(a\)\)/, 'angle 0 is 12 o\'clock, clockwise');
+  assert.match(r, /RingColours\.deep\(col\)\.opacity\(0\.42\)/, '0 %: the brighter track and its start dot');
+  assert.match(r, /if p > 0\.92 \{/, 'the shadow under the tip near the close');
+  assert.match(r, /"×\\\(n\)"/, 'the ×N pill past one lap');
+  assert.match(s, /get = Set\(a: rgb\(0x238744\), b: rgb\(0x7BE08F\)/);
+  assert.match(s, /keep = Set\(a: rgb\(0x2F6FB0\), b: rgb\(0x7CC4FF\)/);
+  assert.match(s, /redo = Set\(a: rgb\(0xDC9400\), b: rgb\(0xFFD166\)/);
 });

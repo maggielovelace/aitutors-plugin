@@ -148,6 +148,79 @@ struct MacPanel: Codable, Equatable {
         let mentorAsk: String
         let allowance: String?
         let askMore: Link?
+        /// The ring hero (aitutors PRD-v0.169.0 slice 4, `MacHero.ring`): this week's three Progress Rings and one tile per
+        /// ring, exactly as /study draws them. Absent from a feed before slice 4, and LENIENT: a `ring` this build cannot
+        /// read is nil, so the legacy hero above still draws and the window never fails over the new part.
+        let ring: Lenient<RingHero>?
+    }
+
+    /// PRD-v0.169.0 R1–R11, R16: lib/heddy-mac/panel-view.ts `MacRingHero`. Every href is a locale-prefixed path.
+    struct RingHero: Codable, Equatable {
+        struct Ring: Codable, Equatable {
+            /// get | keep | redo
+            let key: String
+            let name: String
+            /// 1 = closed, past 1 the ring laps; nil = not read (the unread track, no number).
+            let progress: Double?
+            let count: String?
+        }
+        struct ProgressLink: Codable, Equatable {
+            let label: String
+            let aria: String
+            let href: String
+        }
+        struct Tile: Codable, Equatable {
+            let ring: String
+            let label: String
+            /// on (the light tile with the filled button) | plain | done (tonight's part is done: ✓)
+            let tone: String
+            let ringProgress: Double?
+            let ringCount: String?
+            let count: String?
+            let unit: String?
+            let title: String?
+            let meta: String?
+            /// Professors' crests (tutor ids), left to right.
+            let crests: [String]
+            /// flashcards | jotters | exams | clip
+            let icon: String?
+            let iconLine: String?
+            let verb: String?
+            let href: String?
+            /// The web's rule (QuestHome `canGo`): a link and a verb, and not done.
+            var canGo: Bool { href != nil && verb != nil && tone != "done" }
+        }
+        struct Group: Codable, Equatable {
+            let ring: String
+            let name: String
+            let rows: [Hero.Row]
+        }
+        struct More: Codable, Equatable {
+            let count: Int
+            let pre: String
+            let post: String
+            let label: String
+            let empty: String
+            let groups: [Group]
+        }
+        struct Prize: Codable, Equatable {
+            let text: String
+            let done: Bool
+        }
+        let state: String
+        let dayLine: String?
+        let greeting: Hero.Greeting
+        let sub: String?
+        /// Outer Get it to inner Redo it; nil = the week's rings could not be read.
+        let rings: [Ring]?
+        let week: String
+        let progress: ProgressLink
+        /// Always three, in ring order.
+        let tiles: [Tile]
+        let more: More?
+        let prize: Prize
+        let allowance: String?
+        let askMore: Hero.Link?
     }
 
     let v: Int
@@ -168,6 +241,17 @@ struct MacPanel: Codable, Equatable {
     var line: Line
     /// Only when asked for (hero=1, the Dock window); nil from the menu bar's own refresh, and when unreadable.
     var hero: Hero?
+}
+
+/// A part of the feed this build may not be able to read (a newer server): decoding it never fails, it is just nil.
+struct Lenient<T: Codable & Equatable>: Codable, Equatable {
+    let value: T?
+    init(_ value: T?) { self.value = value }
+    init(from decoder: Decoder) throws { value = try? T(from: decoder) }
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.singleValueContainer()
+        try c.encode(value)
+    }
 }
 
 private struct PanelEnvelope: Decodable {
@@ -2659,6 +2743,247 @@ struct DockTile: View {
     private func caps(_ s: String) -> String { lang == .zh ? s : s.uppercased(with: Locale(identifier: "en_GB")) }
 }
 
+/// The three Progress Rings' colours (aitutors components/progress/ring-svg.tsx RING_COLOURS): the deep colour `a`, the
+/// bright end `b` the arc runs to, the dim track; and the verb's colour on a dark tile (quest-home.css .qh-rq__go--*).
+enum RingColours {
+    struct Set { let a: (Double, Double, Double); let b: (Double, Double, Double); let track: Color; let go: Color }
+    private static func rgb(_ h: UInt32) -> (Double, Double, Double) { (Double((h >> 16) & 0xFF) / 255, Double((h >> 8) & 0xFF) / 255, Double(h & 0xFF) / 255) }
+    static let get = Set(a: rgb(0x238744), b: rgb(0x7BE08F), track: Color(hex: 0x238744, opacity: 0.24), go: Color(hex: 0x7BE08F))
+    static let keep = Set(a: rgb(0x2F6FB0), b: rgb(0x7CC4FF), track: Color(hex: 0x2F6FB0, opacity: 0.26), go: Color(hex: 0x7CC4FF))
+    static let redo = Set(a: rgb(0xDC9400), b: rgb(0xFFD166), track: Color(hex: 0xDC9400, opacity: 0.24), go: Color(hex: 0xFFD166))
+    static func of(_ key: String) -> Set { key == "keep" ? keep : key == "redo" ? redo : get }
+    /// ring-svg.tsx `mix`: deep → bright, rounded to whole RGB steps as the web does.
+    static func mix(_ s: Set, _ t: Double) -> Color {
+        func m(_ x: Double, _ y: Double) -> Double { (((x + (y - x) * t) * 255).rounded()) / 255 }
+        return Color(red: m(s.a.0, s.b.0), green: m(s.a.1, s.b.1), blue: m(s.a.2, s.b.2))
+    }
+    static func deep(_ s: Set) -> Color { Color(red: s.a.0, green: s.a.1, blue: s.a.2) }
+}
+
+/// The Progress Rings, drawn exactly as the web draws them (aitutors components/progress/ring-svg.tsx `RingSvg`, with
+/// lib/progress/ring-laps.ts): each ring starts at 12 o'clock and runs clockwise, deep → bright in short segments, a
+/// solid start dot and a round tip, a soft shadow under the tip past 92 %, the white "×N" pill past one lap, the brighter
+/// 0 % track with its start dot, and the dim track alone when unread. The hero draws them with no ring icons (`noGlyph`).
+/// `eyes`: Heddy's simple eyes in the middle, happy arcs once all three are closed.
+struct ProgressRings: View {
+    /// Outer to inner: (ring key, progress) — nil progress = not read.
+    let rings: [(key: String, progress: Double?)]
+    var eyes = false
+
+    private static let tau = 2 * Double.pi
+    var body: some View {
+        Canvas { ctx, size in
+            let S = Double(size.width)
+            let c = S / 2
+            let w = S * 0.105
+            let gap = S * 0.014
+            func pt(_ r: Double, _ a: Double) -> CGPoint { CGPoint(x: c + r * sin(a), y: c - r * cos(a)) }
+            func dot(_ p: CGPoint, _ rad: Double) -> Path { Path(ellipseIn: CGRect(x: p.x - rad, y: p.y - rad, width: 2 * rad, height: 2 * rad)) }
+            func arc(_ r: Double, _ a0: Double, _ a1: Double) -> Path {
+                var p = Path()
+                let steps = max(2, Int(((a1 - a0) / Self.tau) * 60) + 2)
+                for k in 0...steps {
+                    let q = pt(r, a0 + (a1 - a0) * Double(k) / Double(steps))
+                    if k == 0 { p.move(to: q) } else { p.addLine(to: q) }
+                }
+                return p
+            }
+            for (i, ring) in rings.enumerated() {
+                let col = RingColours.of(ring.key)
+                let r = c - w / 2 - 2 - Double(i) * (w + gap)
+                let start = pt(r, 0)
+                let full = Path(ellipseIn: CGRect(x: c - r, y: c - r, width: 2 * r, height: 2 * r))
+                let p = ring.progress
+                if let p, p.isFinite, p <= 0 {
+                    // 0 %: the empty ring in its own deep colour at .42, and a solid start dot.
+                    ctx.stroke(full, with: .color(RingColours.deep(col).opacity(0.42)), lineWidth: w)
+                    ctx.fill(dot(start, w / 2), with: .color(RingColours.deep(col)))
+                    continue
+                }
+                ctx.stroke(full, with: .color(col.track), lineWidth: w)
+                guard let p, p.isFinite, p > 0 else { continue }
+                // ring-laps.ts ringLapPlan
+                let laps = floor(p + 1e-9)
+                let frac = p - laps
+                var layers: [(from: Double, to: Double, t0: Double, t1: Double)]
+                var end: Double
+                var tipT = 1.0
+                if p <= 1 { layers = [(0, p * Self.tau, 0, 1)]; end = p * Self.tau }
+                else if frac < 0.005 { layers = [(0, Self.tau, 0, 1)]; end = Self.tau }
+                else { layers = [(0, Self.tau, 0, 1), (0, frac * Self.tau, 0, frac)]; end = frac * Self.tau; tipT = frac }
+                ctx.fill(dot(start, w / 2), with: .color(RingColours.deep(col)))
+                for layer in layers {
+                    // arcSegments: short pieces so the colour follows the curve (each overlaps the next by 0.012 rad).
+                    let n = max(2, Int(ceil(((layer.to - layer.from) / Self.tau) * 90)))
+                    for k in 0..<n {
+                        let a0 = layer.from + (layer.to - layer.from) * Double(k) / Double(n)
+                        let a1 = min(layer.to, layer.from + (layer.to - layer.from) * Double(k + 1) / Double(n) + 0.012)
+                        let t = layer.t0 + (layer.t1 - layer.t0) * Double(k) / Double(max(1, n - 1))
+                        ctx.stroke(arc(r, a0, a1), with: .color(RingColours.mix(col, t)), style: StrokeStyle(lineWidth: w, lineCap: .butt))
+                    }
+                }
+                if p > 0.92 {
+                    var shade = ctx
+                    shade.addFilter(.blur(radius: w * 0.12))
+                    shade.fill(dot(pt(r, end + 0.06), w / 2), with: .color(.black.opacity(0.5)))
+                }
+                ctx.fill(dot(pt(r, end), w / 2), with: .color(RingColours.mix(col, tipT)))
+                if p > 1 {
+                    // lapBadge + lapBadgeAngle: the white "×N" pill on the tip, moved clear of 12 o'clock.
+                    let n = Int(laps)
+                    let bw = w * (n >= 10 ? 1.75 : 1.45)
+                    let bh = w * 0.92
+                    let clear = (bw / 2 + w / 2 + w * 0.12) / r
+                    let a = (end.truncatingRemainder(dividingBy: Self.tau) + Self.tau).truncatingRemainder(dividingBy: Self.tau)
+                    let at = pt(r, (a < clear || a > Self.tau - 0.0001) ? clear : end)
+                    ctx.fill(Path(roundedRect: CGRect(x: at.x - bw / 2, y: at.y - bh / 2, width: bw, height: bh), cornerRadius: bh / 2), with: .color(.white))
+                    ctx.draw(Text("×\(n)").font(.system(size: bh * 0.78, weight: .bold)).foregroundColor(RingColours.deep(col)), at: at)
+                }
+            }
+            guard eyes else { return }
+            // ring-svg.tsx Eyes: in the middle, a little above centre, scaled to the inner opening.
+            let inner = c - 2 - 3 * w - 2 * gap
+            let cx = c
+            let cy = c - inner * 0.06
+            let s = inner / 42
+            let amber = Color(hex: 0xDC9400)
+            let allClosed = !rings.isEmpty && rings.allSatisfy { ($0.progress ?? 0) >= 1 }
+            if allClosed {
+                var l = Path(); l.move(to: CGPoint(x: cx - 24 * s, y: cy + 2 * s)); l.addQuadCurve(to: CGPoint(x: cx - 4 * s, y: cy + 2 * s), control: CGPoint(x: cx - 14 * s, y: cy - 11 * s))
+                var rr = Path(); rr.move(to: CGPoint(x: cx + 6 * s, y: cy + 2 * s)); rr.addQuadCurve(to: CGPoint(x: cx + 24 * s, y: cy + 2 * s), control: CGPoint(x: cx + 15 * s, y: cy - 9 * s))
+                ctx.stroke(l, with: .color(amber), style: StrokeStyle(lineWidth: 4.2 * s, lineCap: .round))
+                ctx.stroke(rr, with: .color(amber), style: StrokeStyle(lineWidth: 3.6 * s, lineCap: .round))
+                var b = Path(); b.move(to: CGPoint(x: cx, y: cy + 9 * s)); b.addLine(to: CGPoint(x: cx - 4.5 * s, y: cy + 13 * s)); b.addLine(to: CGPoint(x: cx, y: cy + 18.2 * s)); b.addLine(to: CGPoint(x: cx + 4.5 * s, y: cy + 13 * s)); b.closeSubpath()
+                ctx.fill(b, with: .color(amber))
+            } else {
+                for (x, R, pr, hx, hy, hr) in [(cx - 14 * s, 13.5 * s, 6.7 * s, 3.5 * s, -3.8 * s, 2.4 * s), (cx + 14 * s, 11 * s, 5.6 * s, 2.8 * s, -3.2 * s, 2 * s)] {
+                    ctx.fill(dot(CGPoint(x: x, y: cy), R), with: .color(amber))
+                    ctx.fill(dot(CGPoint(x: x, y: cy), pr), with: .color(Color(hex: 0x00173B)))
+                    ctx.fill(dot(CGPoint(x: x + hx, y: cy + hy), hr), with: .color(.white))
+                }
+                var b = Path(); b.move(to: CGPoint(x: cx, y: cy + 10 * s)); b.addLine(to: CGPoint(x: cx - 5.5 * s, y: cy + 15 * s)); b.addLine(to: CGPoint(x: cx, y: cy + 21.5 * s)); b.addLine(to: CGPoint(x: cx + 5.5 * s, y: cy + 15 * s)); b.closeSubpath()
+                ctx.fill(b, with: .color(amber))
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// One ring tile, as /study draws it (aitutors QuestHome.tsx `ringTile`, quest-home.css `.qh-rq`): the ring's name, its
+/// week's ring in the corner (have/goal, ✓ once tonight's part is done), the number and unit or the title, the meta,
+/// then ONE aligned foot: the icon row (crests, or the source mark, and its line) and the button.
+struct RingTile: View {
+    let tile: MacPanel.RingHero.Tile
+    let lang: Lang
+    var open: (String) -> Void = { _ in }
+    private var light: Bool { tile.tone == "on" }
+    private var done: Bool { tile.tone == "done" }
+    private var inkColor: Color { light ? Study.inkDeep : .white }
+    private var metaColor: Color { light ? Study.inkSoft : Color.white.opacity(0.78) }
+    private var crests: [String] { tile.crests.filter { TutorCrest.knows($0) } }
+
+    var body: some View {
+        if tile.canGo, let href = tile.href {
+            Button(action: { open(href) }) { card }
+                .buttonStyle(NightButton(shape: RoundedRectangle(cornerRadius: 16), amount: light ? 0.0 : Lift.hover, hoverID: "ring:\(tile.ring)"))
+                .help(tile.title ?? tile.label)
+        } else {
+            card
+        }
+    }
+
+    private var card: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            // .qh-q__n, clear of the corner ring.
+            Text(caps(tile.label)).font(DockFonts.mono(11)).tracking(1.1).foregroundColor(inkColor.opacity(0.7))
+                .padding(.trailing, 46).lineLimit(1)
+            if let n = tile.count {
+                let big: CGFloat = light ? 42 : 38
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(n).font(DockFonts.serif(big, weight: 700)).lineLimit(1).fixedSize().frame(height: big * 0.9)
+                        .foregroundColor(tile.ring == "redo" && !light ? Color(hex: 0xFFD166) : inkColor)
+                    if let u = tile.unit { Text(u).font(DockFonts.serif(16)).lineLimit(1).foregroundColor(inkColor) }
+                }
+                .padding(.trailing, 40)
+            } else if let t = tile.title {
+                Text(t).font(DockFonts.serif(17)).foregroundColor(inkColor).lineSpacing(0.5)
+                    .fixedSize(horizontal: false, vertical: true).padding(.trailing, 40)
+            }
+            if let m = tile.meta { Text(m).font(.system(size: 12)).foregroundColor(metaColor).fixedSize(horizontal: false, vertical: true) }
+            Spacer(minLength: 0)
+            foot
+        }
+        // .qh-rq: min-height 220 on /study's wider tiles; a third of the 540 window is narrower, so a little less.
+        .frame(maxWidth: .infinity, minHeight: done ? nil : 196, maxHeight: .infinity, alignment: .topLeading)
+        .padding(14)
+        .background(
+            RoundedRectangle(cornerRadius: 16)
+                .fill(light ? Study.card : Color.white.opacity(Double(done ? 0x1F : 0x14) / 255))
+                .shadow(color: .black.opacity(light ? 0.45 : 0), radius: 10, y: 12)
+        )
+        .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(light ? Color.clear : Color.white.opacity(Double(0x2B) / 255), lineWidth: 1))
+        .overlay(alignment: .topTrailing) { corner.padding(10) }
+        .contentShape(RoundedRectangle(cornerRadius: 16))
+    }
+
+    /// .qh-rt: the tile's own ring, 44 here (52 on /study), its count (or ✓) in the middle.
+    private var corner: some View {
+        ZStack {
+            ProgressRings(rings: [(tile.ring, tile.ringProgress)]).frame(width: 44, height: 44)
+            Text(done ? "✓" : (tile.ringCount ?? ""))
+                .font(.system(size: done ? 15 : 10.5, weight: .semibold)).monospacedDigit()
+                .foregroundColor(done ? .white : inkColor)
+                .lineLimit(1).minimumScaleFactor(0.7).frame(width: 34)
+        }
+        .accessibilityHidden(true)
+    }
+
+    /// .qh-rq__foot: the icon row (height 40 on /study, 34 here), then the button, the same on every tile.
+    @ViewBuilder private var foot: some View {
+        let hasRow = !crests.isEmpty || tile.icon != nil || tile.iconLine != nil
+        if hasRow || tile.canGo {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 6) {
+                    if !crests.isEmpty {
+                        HStack(spacing: -4) { ForEach(crests, id: \.self) { TutorCrest(tutorId: $0).frame(width: 30, height: 30) } }
+                    } else if let icon = tile.icon, let shape = DockTile.icon(icon) {
+                        shape.line(1.7, size: 16).frame(width: 16, height: 16)
+                            .foregroundColor(light ? Study.accentDeep : .white)
+                            .frame(width: 30, height: 30)
+                            .background(RoundedRectangle(cornerRadius: 9).fill(light ? Study.accentTint : Color.white.opacity(Double(0x1F) / 255)))
+                    }
+                    if let l = tile.iconLine { Text(l).lineLimit(1).truncationMode(.tail) }
+                }
+                .font(.system(size: 12.5, weight: .semibold))
+                .foregroundColor(inkColor)
+                .frame(height: 34, alignment: .leading)
+                if tile.canGo, let v = tile.verb { button(v) }
+            }
+        }
+    }
+
+    /// The light tile's .qh-btn (filled accent, the 3 px edge); a dark tile's .qh-rq__go (the ring's bright colour, 1.5 border).
+    @ViewBuilder private func button(_ v: String) -> some View {
+        if light {
+            Text(v).font(.system(size: 14, weight: .bold)).foregroundColor(.white).lineLimit(1)
+                .frame(maxWidth: .infinity, minHeight: 18)
+                .padding(.vertical, 10).padding(.horizontal, 12)
+                .background(RoundedRectangle(cornerRadius: 12).fill(Study.accent))
+                .background(RoundedRectangle(cornerRadius: 12).fill(Study.accentDeep).offset(y: 3))
+                .padding(.bottom, 3)
+        } else {
+            let go = RingColours.of(tile.ring).go
+            Text(v).font(.system(size: 14, weight: .bold)).foregroundColor(go).lineLimit(1)
+                .frame(maxWidth: .infinity, minHeight: 18)
+                .padding(.vertical, 9).padding(.horizontal, 12)
+                .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(go, lineWidth: 1.5))
+                .padding(.bottom, 3)
+        }
+    }
+
+    private func caps(_ s: String) -> String { lang == .zh ? s : s.uppercased(with: Locale(identifier: "en_GB")) }
+}
+
 struct DockView: View {
     @ObservedObject var store: PanelStore
     @ObservedObject var model: DockModel
@@ -2673,7 +2998,7 @@ struct DockView: View {
                 if !store.connected {
                     signedOut
                 } else if let h = store.hero {
-                    hero(h)
+                    if let r = h.ring?.value { ringHero(r) } else { hero(h) }
                     if store.heroRead == .offline { note(w.offline) }
                 } else if store.heroRead == .loading {
                     loading
@@ -2715,7 +3040,138 @@ struct DockView: View {
         .accessibilityHidden(true)
     }
 
-    // ── the hero
+    // ── the ring hero (PRD-v0.169.0 R16: the /study hero, exactly, at 540)
+    @ViewBuilder private func ringHero(_ h: MacPanel.RingHero) -> some View {
+        HStack(alignment: .center, spacing: 20) {
+            // R2, R10: the three rings with Heddy's eyes, the feed's Progress label small and grey under them; one link.
+            Button(action: { actions.open(h.progress.href) }) {
+                VStack(spacing: 6) {
+                    ProgressRings(rings: ["get", "keep", "redo"].map { k in (k, h.rings?.first(where: { $0.key == k })?.progress) }, eyes: true)
+                        .frame(width: 112, height: 112)
+                    Text(h.progress.label).font(.system(size: 12, weight: .medium)).foregroundColor(Dock.soft.opacity(0.85)).lineLimit(1)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(NightButton(shape: RoundedRectangle(cornerRadius: 12), amount: 0, hoverID: "progress-rings"))
+            .accessibilityLabel(h.progress.aria)
+            VStack(alignment: .leading, spacing: 4) {
+                if let d = h.dayLine {
+                    Text(store.lang == .zh ? d : d.uppercased(with: Locale(identifier: "en_GB")))
+                        .font(DockFonts.mono(11)).tracking(1.76).foregroundColor(Dock.gold)
+                }
+                // The web prints "lead text" with one space; after a Chinese full stop that space is a visible gap in the
+                // app's serif, so Chinese joins without it.
+                greeting([h.greeting.lead, h.greeting.text].compactMap { $0 }.joined(separator: store.lang == .zh ? "" : " "))
+                if let s = h.sub { Text(s).font(.system(size: 13)).foregroundColor(Dock.soft).fixedSize(horizontal: false, vertical: true) }
+                if let rings = h.rings { legend(rings, week: h.week).padding(.top, 6) }
+            }
+        }
+        // R3: one tile per ring, in ring order, three equal columns.
+        HStack(alignment: .top, spacing: 10) {
+            ForEach(Array(h.tiles.enumerated()), id: \.offset) { _, t in
+                RingTile(tile: t, lang: store.lang, open: actions.open)
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        // R9: the Prize, one line under the tiles.
+        HStack(spacing: 10) {
+            DockChest().scaleEffect(0.6).frame(width: 26, height: 21)
+            Text(h.prize.text).font(.system(size: 13)).foregroundColor(Color(hex: 0xC3CBE4)).fixedSize(horizontal: false, vertical: true)
+        }
+        if let more = h.more, model.moreOpen { ringMoreList(more) }
+        ringPills(h)
+    }
+
+    /// .qh-rh__legend: each ring's colour dot, name and count, then THIS WEEK (mono, gold) — wraps when it must.
+    private func legend(_ rings: [MacPanel.RingHero.Ring], week: String) -> some View {
+        let items = HStack(spacing: 12) {
+            ForEach(rings, id: \.key) { r in
+                HStack(spacing: 5) {
+                    Circle().fill(RingColours.deep(RingColours.of(r.key))).frame(width: 8, height: 8)
+                    Text(r.name).foregroundColor(Dock.soft)
+                    if let c = r.count { Text(c).fontWeight(.bold).foregroundColor(.white) }
+                }
+                .lineLimit(1).fixedSize()
+            }
+        }
+        let wk = Text(store.lang == .zh ? week : week.uppercased(with: Locale(identifier: "en_GB")))
+            .font(store.lang == .zh ? .system(size: 10.5, weight: .medium) : DockFonts.mono(10.5)).tracking(store.lang == .zh ? 0 : 1.5)
+            .foregroundColor(Study.gold).fixedSize()
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) { items; wk }
+            VStack(alignment: .leading, spacing: 4) { items; wk }
+        }
+        .font(.system(size: 12.5))
+    }
+
+    /// R8: the evening's other things, under the three rings' headings; a heading with nothing under it says so (the
+    /// feed's `empty`).
+    private func ringMoreList(_ more: MacPanel.RingHero.More) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            ForEach(more.groups, id: \.ring) { g in
+                HStack(spacing: 8) {
+                    Circle().strokeBorder(RingColours.deep(RingColours.of(g.ring)), lineWidth: 3).frame(width: 12, height: 12)
+                    Text(store.lang == .zh ? g.name : g.name.uppercased(with: Locale(identifier: "en_GB")))
+                        .font(store.lang == .zh ? .system(size: 11, weight: .semibold) : DockFonts.mono(11)).tracking(store.lang == .zh ? 0 : 1.3)
+                        .foregroundColor(Color(hex: 0xC3CBE4))
+                }
+                .padding(.top, 4)
+                if g.rows.isEmpty {
+                    Text(more.empty).font(.system(size: 12.5)).italic().foregroundColor(Color(hex: 0xC3CBE4).opacity(0.8)).padding(.leading, 20)
+                } else {
+                    ForEach(Array(g.rows.enumerated()), id: \.offset) { i, r in moreRow(r, hover: "more:\(g.ring):\(i)") }
+                }
+            }
+        }
+        .transition(.opacity)
+    }
+
+    private func moreRow(_ r: MacPanel.Hero.Row, hover: String) -> some View {
+        Button(action: { actions.open(r.href) }) {
+            HStack(spacing: 12) {
+                Text(store.lang == .zh ? r.kind : r.kind.uppercased(with: Locale(identifier: "en_GB")))
+                    .font(store.lang == .zh ? .system(size: 10.5, weight: .semibold) : .system(size: 10.5, weight: .semibold, design: .monospaced))
+                    .tracking(store.lang == .zh ? 0 : 1.05).foregroundColor(Dock.gold).frame(width: 86, alignment: .leading)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(r.title).font(.system(size: 13.5)).foregroundColor(.white)
+                    if !r.sub.isEmpty { Text(r.sub).font(.system(size: 12)).foregroundColor(.white.opacity(0.7)) }
+                }
+                Spacer(minLength: 4)
+                Text(r.verb).font(.system(size: 13, weight: .bold)).foregroundColor(.white)
+            }
+            .padding(12)
+            .background(RoundedRectangle(cornerRadius: 12).fill(Color.white.opacity(0.06)))
+            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Color.white.opacity(0.14), lineWidth: 1))
+            .contentShape(RoundedRectangle(cornerRadius: 12))
+        }
+        .buttonStyle(NightButton(shape: RoundedRectangle(cornerRadius: 12), hoverID: hover))
+    }
+
+    /// The foot: a free child's allowance and ask, and the "more" pill. No Mentor button (R11).
+    private func ringPills(_ h: MacPanel.RingHero) -> some View {
+        HStack(spacing: 10) {
+            if let a = h.allowance { Text(a).font(.system(size: 12)).foregroundColor(Dock.soft) }
+            if let ask = h.askMore {
+                Button(action: { actions.open(ask.href) }) { pill { Text(ask.label) } }
+                    .buttonStyle(NightButton(shape: RoundedRectangle(cornerRadius: 12), hoverID: "ask-more"))
+            }
+            if let more = h.more {
+                Button(action: { model.moreOpen.toggle() }) {
+                    pill {
+                        if !more.pre.isEmpty { Text(more.pre) }
+                        Text(String(more.count)).font(.system(size: 11, weight: .semibold)).foregroundColor(Dock.keyhole)
+                            .frame(width: 20, height: 20).background(Circle().fill(Dock.gold))
+                        if !more.post.isEmpty { Text(more.post) }
+                        Text(model.moreOpen ? "⌃" : "⌄")
+                    }
+                }
+                .buttonStyle(NightButton(shape: RoundedRectangle(cornerRadius: 12), hoverID: "more"))
+                .accessibilityLabel(more.label)
+            }
+        }
+    }
+
+    // ── the hero (a feed before PRD-v0.169.0 slice 4: Quest 1 · Quest 2 · Prize)
     @ViewBuilder private func hero(_ h: MacPanel.Hero) -> some View {
         HStack(alignment: .center, spacing: 18) {
             DockOwl().frame(width: 56, height: 56)
