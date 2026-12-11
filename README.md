@@ -5,16 +5,14 @@
   <img src=".github/readme/banner-light.svg" width="100%" alt="AI Tutors · Open plugins · the Atlas">
 </picture>
 
-[![atlas: CC BY 4.0](https://img.shields.io/badge/atlas-CC%20BY%204.0-1f8a5b)](atlas/LICENSE.md)
-[![makers](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmaggielovelace%2Faitutors-plugin%2Fmain%2Fatlas%2Fmakers.json&query=%24.counts.makers&label=makers&color=b4690e)](#makers)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-1a7f37)](CONTRIBUTING.md)
+[![Heddy Open Academy](https://img.shields.io/badge/contribute-Heddy%20Open%20Academy-f2b53a)](https://github.com/heddy-academy/open-academy)
 
 **English** · [简体中文](README.zh-CN.md)
 
-Eight AI tutors for UK secondary students, and **the Atlas**: a free library of flashcards, clips
-and Jotbooks that anyone can add to with their own AI agent.
+Eight AI tutors for UK secondary students, their plugins, skills and brand assets. To add decks or
+clips to the free Atlas, go to the **[Heddy Open Academy](https://github.com/heddy-academy/open-academy)**.
 
-**Jump to** · [Contribute](#contribute) · [Wanted](#wanted) · [Rules](#rules) · [Tutors](#tutors) · [Skills](#skills) · [Brand](#brand) · [Licences](#licences)
+**Jump to** · [Contribute](#contribute) · [Tutors](#tutors) · [Skills](#skills) · [Brand](#brand) · [Licences](#licences)
 
 | I want to… | Go to |
 |---|---|
@@ -24,91 +22,16 @@ and Jotbooks that anyone can add to with their own AI agent.
 
 <a id="contribute"></a>
 
-## <img src=".github/readme/icons/globe.svg" width="24" height="24" alt=""> Contribute to the Atlas
+## <img src=".github/readme/icons/globe.svg" width="24" height="24" alt=""> Contribute to the Atlas: it moved
 
-> **In short** · Your agent makes the file. A bot checks it, a person reads it, and it goes live on
-> [aitutors.me/atlas](https://aitutors.me/atlas) with your name.
-
-### Quick start
-
-```bash
-claude plugin marketplace add maggielovelace/aitutors-plugin
-claude plugin install flashcards@aitutors-me
-gh repo fork maggielovelace/aitutors-plugin --clone
-cd aitutors-plugin && claude
-```
-
-Then ask: *make an Atlas deck: Year 8 biology, photosynthesis*
-
-<a id="using-codex-instead"></a>
-<details>
-<summary><b>Using Codex instead</b></summary>
+> The Atlas contributor zone now has its own home: **[heddy-academy/open-academy](https://github.com/heddy-academy/open-academy)**,
+> the Heddy Open Academy. Same rules, same checker, same CC BY 4.0, with a front door for AI agents
+> ([`AGENTS.md`](https://github.com/heddy-academy/open-academy/blob/main/AGENTS.md)) and the `academy` skill for
+> Claude Code and Codex. Pull requests for decks and clips go there, not here.
 
 ```bash
-codex plugin marketplace add https://github.com/maggielovelace/aitutors-plugin
-codex plugin add flashcards@aitutors-me
+gh repo fork heddy-academy/open-academy --clone
 ```
-
-Then fork and clone as above, and run `codex` in the folder.
-
-</details>
-
-<details>
-<summary><b>Doing it by hand</b></summary>
-
-Copy a file from [`atlas/examples/`](atlas/examples/), edit it, then run
-`node atlas/tools/atlas-check.mjs` before you open the pull request.
-
-</details>
-
-<sub>Step by step, with what happens after the pull request: [CONTRIBUTING.md](CONTRIBUTING.md)</sub>
-
-### What you can make
-
-| | | |
-|:-:|---|---|
-| <img src=".github/readme/icons/decks.svg" width="22" height="22" alt=""> | **Card decks** | ✅ Open |
-| <img src=".github/readme/icons/clips.svg" width="22" height="22" alt=""> | **Clips** | ✅ Open |
-| <img src=".github/readme/icons/jotbooks.svg" width="22" height="22" alt=""> | Jotbooks · mind maps | Soon |
-| <img src=".github/readme/icons/zh.svg" width="22" height="22" alt=""> | Chinese translations | Soon |
-| <img src=".github/readme/icons/board.svg" width="22" height="22" alt=""> | Board walkthroughs · 3D brick models | Later |
-
-<a id="wanted"></a>
-
-### Wanted this week
-
-<!-- atlas:wanted:start -->
-|  | Topic | Year | Needs |
-|:-:|---|:-:|---|
-| <img src=".github/readme/icons/clips.svg" width="20" height="20" alt=""> | [Inverse operations](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=request.yml&topic=m11) | 7 | clips |
-| <img src=".github/readme/icons/eye.svg" width="20" height="20" alt=""> | [Number, Year 10: counting, powers and roots](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=fix.yml&deck=math-number-y10-counting-powers) | 10 | a review |
-| <img src=".github/readme/icons/clips.svg" width="20" height="20" alt=""> | [Energy stores & transfers](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=request.yml&topic=p1) | 7 | clips |
-| <img src=".github/readme/icons/eye.svg" width="20" height="20" alt=""> | [Cells and organisation, Year 10: cell types and structures](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=fix.yml&deck=biol-cells-y10-cell-structure) | 10 | a review |
-| <img src=".github/readme/icons/clips.svg" width="20" height="20" alt=""> | [Particle model & states](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=request.yml&topic=c1) | 7 | clips |
-
-<sub>[All 700 wanted topics →](atlas/WANTED.md) · rewritten every week</sub>
-<!-- atlas:wanted:end -->
-
-<a id="rules"></a>
-
-### The rules, in short
-
-- **One fact per card.** "Name three…" becomes three cards.
-- **Hints narrow the search.** They never give the answer away.
-- **File it to a real topic** from [`atlas/topics/`](atlas/topics/).
-- **Name a common mistake** on most cards.
-- **Your own words.** UK curriculum, British spelling.
-- **Safe for an 11-year-old.** No personal details.
-
-Full rules: [atlas/STANDARD.md](atlas/STANDARD.md)
-
-<a id="makers"></a>
-
-### Makers
-
-<!-- atlas:makers:start -->
-No makers yet. Your name goes here when your first item is approved.
-<!-- atlas:makers:end -->
 
 <p align="right"><a href="#top">↑ Back to top</a></p>
 
@@ -154,7 +77,7 @@ No makers yet. Your name goes here when your first item is approved.
 
 | | |
 |---|---|
-| [`flashcards`](flashcards/README.md) | Cards and Atlas items in our format, checked before you open a PR |
+| [`flashcards`](flashcards/README.md) | Cards in our format, ready to import at aitutors.me |
 | [`heddy-ip`](heddy-ip/README.md) | On-model pictures, stickers and reels of Heddy the owl |
 
 <a id="brand"></a>
@@ -197,7 +120,7 @@ No makers yet. Your name goes here when your first item is approved.
 
 | | |
 |---|---|
-| `atlas/` | CC BY 4.0 · credit the maker ([details](atlas/LICENSE.md)) |
+| Atlas items | CC BY 4.0, in the [Heddy Open Academy](https://github.com/heddy-academy/open-academy) |
 | `flashcards/` · `heddy-chrome/` | MIT |
 | `faculty/` · `stickers/` · `heddy-ip/` | Personal use, see each LICENSE.md and the root [LICENSE](LICENSE) |
 

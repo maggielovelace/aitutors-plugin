@@ -5,15 +5,13 @@
   <img src=".github/readme/banner-light.zh-CN.svg" width="100%" alt="AI Tutors · 开放插件 · Atlas 学习库">
 </picture>
 
-[![atlas: CC BY 4.0](https://img.shields.io/badge/atlas-CC%20BY%204.0-1f8a5b)](atlas/LICENSE.md)
-[![makers](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmaggielovelace%2Faitutors-plugin%2Fmain%2Fatlas%2Fmakers.json&query=%24.counts.makers&label=makers&color=b4690e)](#makers)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-1a7f37)](CONTRIBUTING.zh-CN.md)
+[![Heddy Open Academy](https://img.shields.io/badge/contribute-Heddy%20Open%20Academy-f2b53a)](https://github.com/heddy-academy/open-academy/blob/main/README.zh-CN.md)
 
 [English](README.md) · **简体中文**
 
-八位面向英国中学生的 AI 导师，以及 **Atlas**：一个免费学习库，有闪卡、短片和 Jotbook，任何人都能用自己的 AI 助手往里添加内容。
+八位面向英国中学生的 AI 导师，以及它们的插件、技能和品牌素材。想为免费的 Atlas 做卡组或短片，请到 **[Heddy 开放学院](https://github.com/heddy-academy/open-academy/blob/main/README.zh-CN.md)**。
 
-**跳转** · [参与制作](#contribute) · [征集中](#wanted) · [规则](#rules) · [导师](#tutors) · [技能](#skills) · [品牌素材](#brand) · [许可](#licences)
+**跳转** · [参与制作](#contribute) · [导师](#tutors) · [技能](#skills) · [品牌素材](#brand) · [许可](#licences)
 
 | 我想…… | 去这里 |
 |---|---|
@@ -23,89 +21,16 @@
 
 <a id="contribute"></a>
 
-## <img src=".github/readme/icons/globe.svg" width="24" height="24" alt=""> 参与制作 Atlas
+## <img src=".github/readme/icons/globe.svg" width="24" height="24" alt=""> 参与制作 Atlas：已经搬家
 
-> **一句话** · 你的 AI 助手做文件，机器人检查，再由人审读，然后带着你的名字上架 [aitutors.me/atlas](https://aitutors.me/zh/atlas)。
-
-### 快速开始
-
-```bash
-claude plugin marketplace add maggielovelace/aitutors-plugin
-claude plugin install flashcards@aitutors-me
-gh repo fork maggielovelace/aitutors-plugin --clone
-cd aitutors-plugin && claude
-```
-
-然后说：*make an Atlas deck: Year 8 biology, photosynthesis*
-
-<a id="using-codex-instead"></a>
-<details>
-<summary><b>改用 Codex</b></summary>
+> Atlas 的投稿区现在有了自己的家：**[heddy-academy/open-academy](https://github.com/heddy-academy/open-academy/blob/main/README.zh-CN.md)**，
+> 即 Heddy 开放学院。规则、检查工具和 CC BY 4.0 许可都不变，另外有给 AI 助手的入口
+> （[`AGENTS.md`](https://github.com/heddy-academy/open-academy/blob/main/AGENTS.md)）和适用于 Claude Code、Codex 的 `academy` 技能。
+> 卡组和短片的 Pull Request 请提交到那里，不要提交到这里。
 
 ```bash
-codex plugin marketplace add https://github.com/maggielovelace/aitutors-plugin
-codex plugin add flashcards@aitutors-me
+gh repo fork heddy-academy/open-academy --clone
 ```
-
-然后照上面的步骤 fork 并克隆仓库，在文件夹里运行 `codex`。
-
-</details>
-
-<details>
-<summary><b>手动制作</b></summary>
-
-从 [`atlas/examples/`](atlas/examples/) 复制一个文件来改，提交 Pull Request 前运行 `node atlas/tools/atlas-check.mjs`。
-
-</details>
-
-<sub>分步说明，以及提交 Pull Request 之后会发生什么：[CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md)</sub>
-
-### 你可以做什么
-
-| | | |
-|:-:|---|---|
-| <img src=".github/readme/icons/decks.svg" width="22" height="22" alt=""> | **卡组** | ✅ 开放 |
-| <img src=".github/readme/icons/clips.svg" width="22" height="22" alt=""> | **短片** | ✅ 开放 |
-| <img src=".github/readme/icons/jotbooks.svg" width="22" height="22" alt=""> | Jotbook · 思维导图 | 即将开放 |
-| <img src=".github/readme/icons/zh.svg" width="22" height="22" alt=""> | 中文翻译 | 即将开放 |
-| <img src=".github/readme/icons/board.svg" width="22" height="22" alt=""> | 白板演示 · 3D 积木模型 | 以后 |
-
-<a id="wanted"></a>
-
-### 本周征集
-
-<!-- atlas:wanted:start -->
-|  | 话题 | 年级 | 需要 |
-|:-:|---|:-:|---|
-| <img src=".github/readme/icons/clips.svg" width="20" height="20" alt=""> | [Inverse operations](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=request.yml&topic=m11) | 7 | 短片 |
-| <img src=".github/readme/icons/eye.svg" width="20" height="20" alt=""> | [Number, Year 10: counting, powers and roots](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=fix.yml&deck=math-number-y10-counting-powers) | 10 | 审核 |
-| <img src=".github/readme/icons/clips.svg" width="20" height="20" alt=""> | [Energy stores & transfers](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=request.yml&topic=p1) | 7 | 短片 |
-| <img src=".github/readme/icons/eye.svg" width="20" height="20" alt=""> | [Cells and organisation, Year 10: cell types and structures](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=fix.yml&deck=biol-cells-y10-cell-structure) | 10 | 审核 |
-| <img src=".github/readme/icons/clips.svg" width="20" height="20" alt=""> | [Particle model & states](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=request.yml&topic=c1) | 7 | 短片 |
-
-<sub>[全部 700 个征集话题 →](atlas/WANTED.md) · 每周自动更新</sub>
-<!-- atlas:wanted:end -->
-
-<a id="rules"></a>
-
-### 规则（简版）
-
-- **一张卡只考一个点。**「说出三个……」要拆成三张。
-- **提示只缩小范围。**绝不泄露答案。
-- **归到真实话题**，编号见 [`atlas/topics/`](atlas/topics/)。
-- **写上常见错误**，大多数卡都要有。
-- **用自己的话写。**英国课程，英式拼写。
-- **11 岁孩子能放心看。**不含个人信息。
-
-完整规则：[atlas/STANDARD.zh-CN.md](atlas/STANDARD.zh-CN.md)
-
-<a id="makers"></a>
-
-### 制作者
-
-<!-- atlas:makers:start -->
-还没有制作者。你的第一份内容通过审核后，名字会出现在这里。
-<!-- atlas:makers:end -->
 
 <p align="right"><a href="#top">↑ 回到顶部</a></p>
 
@@ -150,7 +75,7 @@ codex plugin add flashcards@aitutors-me
 
 | | |
 |---|---|
-| [`flashcards`](flashcards/README.zh-CN.md) | 按我们的格式做卡片和 Atlas 内容，提交 PR 前自动检查 |
+| [`flashcards`](flashcards/README.zh-CN.md) | 按我们的格式做卡片，可直接导入 aitutors.me |
 | [`heddy-ip`](heddy-ip/README.zh-CN.md) | 生成形象统一的 Heddy 猫头鹰图片、贴纸和短视频 |
 
 <a id="brand"></a>
@@ -193,7 +118,7 @@ codex plugin add flashcards@aitutors-me
 
 | | |
 |---|---|
-| `atlas/` | CC BY 4.0 · 需注明制作者（[详情](atlas/LICENSE.md)，英文） |
+| Atlas 内容 | CC BY 4.0，在 [Heddy 开放学院](https://github.com/heddy-academy/open-academy) |
 | `flashcards/` · `heddy-chrome/` | MIT |
 | `faculty/` · `stickers/` · `heddy-ip/` | 仅限个人使用，详见各 LICENSE.md 和根目录的 [LICENSE](LICENSE) |
 

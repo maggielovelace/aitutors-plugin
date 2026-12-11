@@ -1,4 +1,0 @@
-interface:
-  display_name: "Atlas for aitutors.me"
-  short_description: "Make a deck or clips for the aitutors.me Atlas, check it, and open the pull request."
-  default_prompt: "Use the atlas skill. Read atlas/STANDARD.md, pick a topic from atlas/wanted.json with me, scaffold the file with atlas/tools/new.mjs, write it, run atlas/tools/atlas-check.mjs until it says All clean, show me the result, and when I agree open the pull request with the template filled in."

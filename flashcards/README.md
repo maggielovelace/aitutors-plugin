@@ -1,21 +1,22 @@
-# Flashcards — card authoring and the Atlas
+# Flashcards — card authoring
 
 **English** · [简体中文](README.zh-CN.md)
 
-The **`flashcards`** plugin holds two agent skills:
+The **`flashcards`** plugin holds one agent skill:
 
 | Skill | What it does |
 |---|---|
 | [`flashcards`](skills/flashcards/SKILL.md) | Turns notes, a textbook page or a topic into flashcards in aitutors.me's own format, ready to import into your own account |
-| [`atlas`](skills/atlas/SKILL.md) | Makes a deck or clips for the open [aitutors.me Atlas](../atlas/README.md), runs atlas-check until it is clean, and opens the pull request (new in 0.2) |
 
-Both are **format and QA only** — no tutoring logic, no hint-ladder, and no curriculum content of
+It is **format and QA only** — no tutoring logic, no hint-ladder, and no curriculum content of
 their own. They are published under MIT (see the "flashcards" carve-out in [LICENSE](../LICENSE))
-because there's nothing proprietary in "here is a JSON schema for a flashcard". What you make for
-the Atlas is published under [CC BY 4.0](../atlas/LICENSE.md).
+because there's nothing proprietary in "here is a JSON schema for a flashcard".
+
+> **Making a deck or clips for the public Atlas?** The `atlas` skill moved to the
+> [Heddy Open Academy](https://github.com/heddy-academy/open-academy) as the `academy` skill
+> (`claude plugin install academy@heddy-academy`).
 
 - [The `flashcards` skill](#the-flashcards-skill)
-- [The `atlas` skill](#the-atlas-skill)
 - [Install](#install)
 
 ## The `flashcards` skill
@@ -67,23 +68,6 @@ Use the flashcards skill on this page of notes about the water cycle — make
 me a set for a Year 8 aitutors.me account, then give me the JSON to import.
 ```
 
-## The `atlas` skill
-
-For adults who want to add to the public Atlas. In a fork of this repository, the agent picks a
-topic from [`atlas/wanted.json`](../atlas/wanted.json), scaffolds the file, writes 10–20 cards (or
-the chapters of one video), runs `node atlas/tools/atlas-check.mjs` until it says **All clean**,
-shows you the result, and opens the pull request with the template filled in. A person reads every
-item before it goes live with your name.
-
-Example prompt:
-
-```text
-make an Atlas deck: Year 8 biology, photosynthesis
-```
-
-The whole route, with the Codex and by-hand paths: [CONTRIBUTING.md](../CONTRIBUTING.md).
-The rules: [atlas/STANDARD.md](../atlas/STANDARD.md).
-
 ## Install
 
 ### Claude Code
@@ -105,16 +89,14 @@ codex plugin add flashcards@aitutors-me
 ```bash
 git clone https://github.com/maggielovelace/aitutors-plugin /tmp/aitutors-plugin
 cp -R /tmp/aitutors-plugin/flashcards/skills/flashcards ~/.hermes/skills/education/flashcards
-cp -R /tmp/aitutors-plugin/flashcards/skills/atlas ~/.hermes/skills/education/atlas
-hermes skills list | grep -E 'flashcards|atlas'
+hermes skills list | grep flashcards
 ```
 
-No environment variables are required — `flashcards` only produces JSON, and `atlas` uses `git`,
-`node` and, to open the pull request, `gh`.
+No environment variables are required — `flashcards` only produces JSON.
 
 ### OpenClaw / Pi / any SKILL.md agent
 
-Each skill is a self-contained folder — `flashcards/skills/flashcards/` (SKILL.md +
-references, no scripts, no assets) and `flashcards/skills/atlas/` (SKILL.md + one reference).
-Copy them onto the agent's skills path; OpenClaw metadata (emoji) is in the SKILL.md
-frontmatter, and any agent that reads SKILL.md can use them as-is.
+The skill is a self-contained folder — `flashcards/skills/flashcards/` (SKILL.md +
+references, no scripts, no assets).
+Copy it onto the agent's skills path; OpenClaw metadata (emoji) is in the SKILL.md
+frontmatter, and any agent that reads SKILL.md can use it as-is.
