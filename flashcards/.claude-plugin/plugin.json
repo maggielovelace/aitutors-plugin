@@ -1,13 +1,19 @@
 {
   "name": "flashcards",
   "displayName": "Flashcards for aitutors.me",
-  "version": "0.2.0",
-  "description": "Turn notes, a textbook page, or a topic into flashcards in aitutors.me's own format — atomic fronts, no hint-leak, the right card kind for the material — output as JSON ready to import at aitutors.me/study/cards/new/import. Also makes decks and clips for the open aitutors.me Atlas: picks a wanted topic, runs atlas-check until clean, and opens the pull request. No API key needed.",
+  "version": "0.3.0",
+  "description": "Turn notes, a textbook page, or a topic into flashcards in aitutors.me's own format — atomic fronts, no hint-leak, the right card kind for the material — output as JSON ready to import at aitutors.me/study/cards/new/import. No API key needed. (Making items for the public Atlas moved to the Heddy Open Academy's academy skill.)",
   "author": {
     "name": "AI Tutors",
     "url": "https://aitutors.me"
   },
   "homepage": "https://aitutors.me",
   "repository": "https://github.com/maggielovelace/aitutors-plugin",
-  "keywords": ["flashcards", "spaced-repetition", "education", "revision", "aitutors", "atlas", "open-educational-resources"]
+  "keywords": [
+    "flashcards",
+    "spaced-repetition",
+    "education",
+    "revision",
+    "aitutors"
+  ]
 }
