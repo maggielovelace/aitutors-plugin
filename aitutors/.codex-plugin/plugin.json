@@ -24,8 +24,8 @@
   ],
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "Heddy: AI Tutors & Flashcards",
-    "shortDescription": "For UK secondary schools",
+    "displayName": "Heddy Academy: KS3 & GCSE",
+    "shortDescription": "Stuck? Ask Heddy.",
     "longDescription": "Connects to your existing aitutors.me account so the tutors can work alongside you: Mentor runs the daily check-in and hands over to the right subject tutor, and Professors Pi (maths), Quill (English), Darwin (biology), Curie (chemistry), Newton (physics), Harari (history) and Mercator (geography) take it from there. Built for Year 8 and above (ages 13+). Sessions, flashcards and progress are saved to the same account as the aitutors.me parent dashboard, so work done here shows up there. You sign in with your existing aitutors.me account when you install.",
     "developerName": "AI Tutors",
     "category": "Education & Research",
