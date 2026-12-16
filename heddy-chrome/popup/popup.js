@@ -605,8 +605,75 @@
     pn.appendChild(fine('lock', tr('footerLock')));
   }
 
-  // The three cards: the real desk (Sources, Jot, Ask), cropped as the design shows them.
+  // The three cards (option B "moving demo", owner pick 2026-12-16): each picture
+  // is drawn here, not a screenshot, so every word is in the card's language and
+  // it never goes stale when the desk changes. A 6-second CSS loop plays the
+  // gesture; with reduced motion the last frame shows.
   var INTRO = [['s1', 'hkI1h', 'hkI1'], ['s2', 'hkI2h', 'hkI2'], ['s3', 'hkI3h', 'hkI3']];
+
+  var SC_CURSOR = '<svg class="cur" viewBox="0 0 14 18" aria-hidden="true"><path d="M1 1l11 8-5 1 3 6-2 1-3-6-4 3z" fill="#002147" stroke="#fff" stroke-width="1"/></svg>';
+  var SC_ARROW = '<svg class="arr" viewBox="0 0 30 16" aria-hidden="true"><path d="M2 8h22M18 3l6 5-6 5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  /** One placed piece of a scene: el() plus its animation step (a1–a4). */
+  function sc(parent, tag, cls, text) { return parent.appendChild(el(tag, cls, text)); }
+
+  function introScene(step) {
+    var s = el('div', 'sc');
+    if (step === 0) {
+      var page = sc(s, 'div', 'pagec');
+      sc(page, 'div', 'bar');
+      page.appendChild(document.createTextNode(tr('hkScPage') + ' '));
+      sc(page, 'span', 'hlw', tr('hkScLine'));
+      page.appendChild(document.createTextNode(' ' + tr('hkScPage2')));
+      sc(page, 'div', 'pic');
+      sc(s, 'span', 'lab l-sel', tr('hkScSelect'));
+      sc(s, 'span', 'lab l-box g', tr('hkScBox'));
+      sc(s, 'div', 'mv').insertAdjacentHTML('beforeend', SC_CURSOR);
+      s.insertAdjacentHTML('beforeend', SC_ARROW);
+      var jot = sc(s, 'div', 'jotb');
+      sc(jot, 'b', null, tr('hkScJotter'));
+      var c1 = sc(jot, 'div', 'clip a2');
+      sc(c1, 'i', null, '1');
+      sc(c1, 'span', null, tr('hkScLine'));
+      var c2 = sc(jot, 'div', 'clip a3');
+      sc(c2, 'i', null, '2');
+      sc(c2, 'span', 'mini');
+      sc(s, 'span', 'lab l-saved a4', tr('hkScSaved'));
+    } else if (step === 1) {
+      var vid = sc(s, 'div', 'vid');
+      sc(vid, 'div', 'map');
+      sc(vid, 'span', 't', '2:38 / 9:24');
+      sc(vid, 'div', 'cap', tr('hkScLine'));
+      sc(sc(vid, 'div', 'tl'), 'i');
+      sc(s, 'div', 'key', 'H');
+      sc(s, 'span', 'lab l-press g', tr('hkScPress'));
+      s.insertAdjacentHTML('beforeend', SC_ARROW);
+      var card = sc(s, 'div', 'jcard a2');
+      sc(card, 'span', 'tm', '2:38');
+      sc(card, 'div', null, tr('hkScLine'));
+      sc(s, 'span', 'lab l-kept a3', tr('hkScKept'));
+    } else {
+      var chat = sc(s, 'div', 'chat');
+      var q = sc(chat, 'div', 'squote');
+      var whole = tr('hkScQuote');
+      var mark = tr('hkScQuoteMark');
+      var at = whole.indexOf(mark);
+      q.appendChild(document.createTextNode('“' + (at < 0 ? whole : whole.slice(0, at))));
+      if (at >= 0) {
+        sc(q, 'mark', null, mark);
+        q.appendChild(document.createTextNode(whole.slice(at + mark.length)));
+      }
+      q.appendChild(document.createTextNode('”'));
+      sc(chat, 'div', 'me a1', tr('hkScAsk'));
+      var prof = sc(chat, 'div', 'prof a2');
+      sc(prof, 'span', 'av', 'M');
+      var p = sc(prof, 'p', null, tr('hkScProf'));
+      p.appendChild(el('br'));
+      sc(p, 'span', 'hint', tr('hkScHint'));
+      sc(s, 'span', 'noans a3', tr('hkScNoAns'));
+    }
+    return s;
+  }
 
   function paintIntro(pn) {
     pn.textContent = '';
@@ -620,7 +687,13 @@
     var shot = el('div', 'shot ' + c[0]);
     shot.setAttribute('role', 'img');
     shot.setAttribute('aria-label', tr(c[1]));
+    shot.appendChild(introScene(hk.step));
     box.appendChild(shot);
+    var cap = el('div', 'shotcap');
+    cap.appendChild(el('span', null, tr(['hkScCap1', 'hkScCap2', 'hkScCap3'][hk.step])));
+    cap.appendChild(el('span', null, '↻ 6s'));
+    cap.setAttribute('aria-hidden', 'true');
+    box.appendChild(cap);
     box.appendChild(el('h3', null, tr(c[1])));
     box.appendChild(el('p', null, tr(c[2])));
     var f = el('div', 'introf');

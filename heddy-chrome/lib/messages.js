@@ -2304,6 +2304,60 @@
       "hkI3": {
         "message": "Professors ask and hint so you work it out yourself. They never give the answer."
       },
+      "hkScPage": {
+        "message": "Maps are drawn to scale."
+      },
+      "hkScLine": {
+        "message": "On a 1:50 000 map, 2 cm is 1 km."
+      },
+      "hkScPage2": {
+        "message": "Use the line scale to measure."
+      },
+      "hkScJotter": {
+        "message": "My Jotter"
+      },
+      "hkScSelect": {
+        "message": "Select words"
+      },
+      "hkScBox": {
+        "message": "Draw a box"
+      },
+      "hkScSaved": {
+        "message": "Saved, numbered"
+      },
+      "hkScPress": {
+        "message": "Press H"
+      },
+      "hkScKept": {
+        "message": "Saved at 2:38"
+      },
+      "hkScQuote": {
+        "message": "On a 1:50 000 map, 2 cm represents 1 km."
+      },
+      "hkScQuoteMark": {
+        "message": "2 cm represents 1 km"
+      },
+      "hkScAsk": {
+        "message": "Why is 2 cm one kilometre?"
+      },
+      "hkScProf": {
+        "message": "Good question. What does the 1 in 1:50 000 stand for?"
+      },
+      "hkScHint": {
+        "message": "Hint"
+      },
+      "hkScNoAns": {
+        "message": "No answers, only hints"
+      },
+      "hkScCap1": {
+        "message": "1 · select  2 · added  3 · in your Jotter"
+      },
+      "hkScCap2": {
+        "message": "1 · video plays  2 · press H  3 · line saved"
+      },
+      "hkScCap3": {
+        "message": "1 · pick words  2 · ask  3 · a hint back"
+      },
       "kindEdgeStore": {
         "message": "Edge Add-ons"
       },
@@ -4861,6 +4915,60 @@
       },
       "hkI3": {
         "message": "教授会提问、给提示，让你自己想明白。他们从不直接给答案。"
+      },
+      "hkScPage": {
+        "message": "地图按比例绘制。"
+      },
+      "hkScLine": {
+        "message": "在 1:50 000 的地图上，2 厘米代表 1 千米。"
+      },
+      "hkScPage2": {
+        "message": "可以用线段比例尺量。"
+      },
+      "hkScJotter": {
+        "message": "我的 Jotter"
+      },
+      "hkScSelect": {
+        "message": "选中文字"
+      },
+      "hkScBox": {
+        "message": "框出图片"
+      },
+      "hkScSaved": {
+        "message": "已存，带编号"
+      },
+      "hkScPress": {
+        "message": "按 H"
+      },
+      "hkScKept": {
+        "message": "存在 2:38"
+      },
+      "hkScQuote": {
+        "message": "在 1:50 000 的地图上，2 厘米代表 1 千米。"
+      },
+      "hkScQuoteMark": {
+        "message": "2 厘米代表 1 千米"
+      },
+      "hkScAsk": {
+        "message": "为什么 2 厘米是 1 千米？"
+      },
+      "hkScProf": {
+        "message": "问得好。1:50 000 里的「1」代表什么？"
+      },
+      "hkScHint": {
+        "message": "提示"
+      },
+      "hkScNoAns": {
+        "message": "只给提示，不给答案"
+      },
+      "hkScCap1": {
+        "message": "1 选中 · 2 加入 · 3 存进 Jotter"
+      },
+      "hkScCap2": {
+        "message": "1 视频播放 · 2 按 H · 3 这句存好"
+      },
+      "hkScCap3": {
+        "message": "1 选字 · 2 提问 · 3 得到提示"
       },
       "kindEdgeStore": {
         "message": "Edge 加载项"

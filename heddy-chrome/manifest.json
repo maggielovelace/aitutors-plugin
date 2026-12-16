@@ -91,9 +91,6 @@
         "lib/ask-view.js",
         "lib/save-into.js",
         "popup/web-desk.js",
-        "popup/img/intro-sources.png",
-        "popup/img/intro-jot.png",
-        "popup/img/intro-ask.png",
         "content/youtube-selectors.js",
         "fonts/manrope-latin.woff2",
         "fonts/manrope-latin-ext.woff2"
