@@ -229,7 +229,30 @@ test('no dead ends: Can’t read, aitutors.me and the first time each have one p
   // First time: three cards, Skip, Back / Next / Try it on this page.
   assert.match(pop, /var INTRO = \[\['s1', 'hkI1h', 'hkI1'\], \['s2', 'hkI2h', 'hkI2'\], \['s3', 'hkI3h', 'hkI3'\]\];/);
   assert.match(pop, /skip\.addEventListener\('click', introDone\);/);
-  for (const f of ['intro-sources', 'intro-jot', 'intro-ask']) assert.match(read('popup/popup.css'), new RegExp(`url\\("img/${f}\\.png"\\)`));
+  // Option B (owner pick 2026-12-16): drawn scenes, not screenshots.
+  assert.match(pop, /shot\.appendChild\(introScene\(hk\.step\)\);/);
+  assert.doesNotMatch(read('popup/popup.css'), /img\/intro-/);
+  assert.doesNotMatch(read('manifest.json'), /popup\/img\/intro-/);
+});
+
+test('the intro scenes: every word is a message in both languages, and reduced motion stops the loop', () => {
+  const pop = read('popup/popup.js');
+  const keys = [...new Set([...pop.matchAll(/tr\('(hkSc[A-Za-z0-9]+)'\)/g)].map((m) => m[1]))];
+  const capKeys = ['hkScCap1', 'hkScCap2', 'hkScCap3'];
+  assert.ok(keys.length >= 12, 'scene words come from messages');
+  const en = JSON.parse(read('_locales/en/messages.json'));
+  const zh = JSON.parse(read('_locales/zh_CN/messages.json'));
+  for (const k of [...keys, ...capKeys]) {
+    assert.ok(en[k] && en[k].message, `en ${k}`);
+    assert.ok(zh[k] && zh[k].message, `zh_CN ${k}`);
+  }
+  // The highlighted words sit inside the quote in both languages.
+  for (const m of [en, zh]) assert.ok(m.hkScQuote.message.includes(m.hkScQuoteMark.message));
+  // The third card shows a hint, never an answer.
+  assert.doesNotMatch(en.hkScProf.message, /50 000 cm/);
+  const css = read('popup/popup.css');
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{ \.hkc \.sc \* \{ animation: none !important; \}/);
+  assert.match(css, /animation: hkA2 6s infinite/);
 });
 
 test('the panel takes the 380 px screens', () => {
