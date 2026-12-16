@@ -1,7 +1,7 @@
 {
   "name": "aitutors",
-  "version": "1.0.0",
-  "description": "Eight Socratic tutors for UK secondary-school study, from aitutors.me.",
+  "version": "1.1.0",
+  "description": "Tutors for every KS3 and GCSE subject who help you work it out yourself.",
   "author": {
     "name": "AI Tutors",
     "email": "hello@aitutors.me",
@@ -20,13 +20,17 @@
     "history",
     "geography",
     "flashcards",
+    "ks3",
+    "revision",
+    "mistake journal",
+    "study planner",
     "mcp"
   ],
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Heddy Academy: KS3 & GCSE",
     "shortDescription": "Stuck? Ask Heddy.",
-    "longDescription": "Connects to your existing aitutors.me account so the tutors can work alongside you: Mentor runs the daily check-in and hands over to the right subject tutor, and Professors Pi (maths), Quill (English), Darwin (biology), Curie (chemistry), Newton (physics), Harari (history) and Mercator (geography) take it from there. Built for Year 8 and above (ages 13+). Sessions, flashcards and progress are saved to the same account as the aitutors.me parent dashboard, so work done here shows up there. You sign in with your existing aitutors.me account when you install.",
+    "longDescription": "Heddy is a study companion for secondary school, from KS3 to GCSE. When you're stuck, ask Heddy. A professor for each subject helps you work it out yourself, one hint at a time. They never just hand over the answer: the last hint is a worked example of a similar question, and then you try yours again.\n\nGet it: ask a tutor about homework, revision or anything you didn't get in class. Keep it: turn what you learn into flashcards, review them when they're due, and plan your week on your own calendar. Redo it: put mistakes in your Mistake Journal and redo them until they're right.\n\nSign in with your aitutors.me account. Your work is saved to the same account as the website and the parent dashboard.\n\nMade for KS3 and GCSE learners in the UK. Chats are deleted after 30 days unless a grown-up chooses to keep them longer, and your work is never used to train AI. If you're struggling, please talk to a parent or call Childline 0800 1111.",
     "developerName": "AI Tutors",
     "category": "Education & Research",
     "capabilities": [
@@ -38,9 +42,9 @@
     "privacyPolicyURL": "https://aitutors.me/privacy",
     "termsOfServiceURL": "https://aitutors.me/terms",
     "defaultPrompt": [
-      "Start a session with Mentor — I've got maths homework",
-      "Ask Professor Pi for a hint on this equation",
-      "Make flashcards from what I learned today"
+      "I'm stuck on my maths homework",
+      "Make flashcards from what I learned today",
+      "Put this mistake in my Mistake Journal"
     ],
     "brandColor": "#001537",
     "composerIcon": "./assets/logo.png",
@@ -102,7 +106,7 @@
         "demo_recording_url": "https://www.youtube.com/shorts/9ODuENRnJPM"
       },
       "publication": {
-        "release_notes": "Initial submission: Mentor plus seven subject professors (maths, English, biology, chemistry, physics, history, geography), flashcards, and the KS3 learning journey map."
+        "release_notes": "Renamed Heddy Academy: KS3 & GCSE. Reviewer sign-in fixed: on the sign-in page, tap \"App reviewer? Sign in with a password\". Adds the Mistake Journal, week planning on a calendar and GCSE options."
       }
     }
   }
