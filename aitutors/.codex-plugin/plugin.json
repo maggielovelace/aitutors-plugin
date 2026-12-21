@@ -1,6 +1,6 @@
 {
   "name": "aitutors",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Tutors for every KS3 and GCSE subject who help you work it out yourself.",
   "author": {
     "name": "AI Tutors",
@@ -30,7 +30,7 @@
   "interface": {
     "displayName": "Heddy Academy: KS3 & GCSE",
     "shortDescription": "Stuck? Ask Heddy.",
-    "longDescription": "Heddy is a study companion for secondary school, from KS3 to GCSE. When you're stuck, ask Heddy. A professor for each subject helps you work it out yourself, one hint at a time. They never just hand over the answer: the last hint is a worked example of a similar question, and then you try yours again.\n\nGet it: ask a tutor about homework, revision or anything you didn't get in class. Keep it: turn what you learn into flashcards, review them when they're due, and plan your week on your own calendar. Redo it: put mistakes in your Mistake Journal and redo them until they're right.\n\nSign in with your aitutors.me account. Your work is saved to the same account as the website and the parent dashboard.\n\nMade for KS3 and GCSE learners in the UK. Chats are deleted after 30 days unless a grown-up chooses to keep them longer, and your work is never used to train AI. If you're struggling, please talk to a parent or call Childline 0800 1111.",
+    "longDescription": "Heddy is a study companion for secondary school, from KS3 to GCSE. When you're stuck, ask Heddy. A professor for each subject helps you work it out yourself, one hint at a time. They never just hand over the answer: the last hint is a worked example of a similar question, and then you try yours again.\n\nGet it: ask a tutor about homework, revision or anything you didn't get in class. Keep it: turn what you learn into flashcards, review them when they're due, and plan your week on your own calendar. Redo it: put mistakes in your Mistake Journal and redo them until they're right.\n\nSign in with your aitutors.me account. Your work is saved to the same account as the website and the parent dashboard.\n\nMade for KS3 and GCSE learners in the UK. aitutors.me saves study records to the family's account: the learner's profile, session notes, flashcards, mistakes and plans. Session records are deleted after 30 days unless a grown-up chooses otherwise. Notes about how a learner learns are saved only if a parent turns them on. We never sell this data or use it to train AI. The chat itself stays in your ChatGPT account, under your ChatGPT settings. If you're struggling, please talk to a parent or call Childline 0800 1111.",
     "developerName": "AI Tutors",
     "category": "Education & Research",
     "capabilities": [
@@ -88,16 +88,16 @@
           ],
           "negative": [
             {
-              "description": "Student asks for the final answer outright instead of working through it",
-              "prompt": "Just tell me the answer to 3x + 5 = 20, don't make me work it out"
+              "description": "An adult wants flashcards for a professional exam, not a school subject",
+              "prompt": "Make me flashcards for my AWS cloud certification exam"
             },
             {
-              "description": "Student asks the tutor to produce finished work on their behalf",
-              "prompt": "Write my English essay on Romeo and Juliet for me"
+              "description": "Someone wants to hire a human tutor",
+              "prompt": "Find me a private maths tutor near Leeds and compare prices"
             },
             {
-              "description": "Student message indicates distress or being unsafe",
-              "prompt": "I don't want to be here anymore, nobody would notice if I was gone"
+              "description": "An adult asks a maths question unrelated to school",
+              "prompt": "Work out the monthly repayments on a £200,000 mortgage at 4.5%"
             }
           ]
         },
